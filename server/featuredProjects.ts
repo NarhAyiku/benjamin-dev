@@ -1,0 +1,58 @@
+/**
+ * Featured projects — hand-curated work that lives outside the NarhAyiku
+ * GitHub account synced by `fetchGitHubRepos`. These are prepended to the
+ * public projects list with a "FEATURED" badge and a live-site link.
+ *
+ * Add new featured projects by appending to FEATURED_PROJECTS. The `name`
+ * must match the repo name on GitHub (case-sensitive) AND the filename in
+ * `content/projects/{name}.md` for the curated fallback to work.
+ */
+
+export interface FeaturedProject {
+  /** Repo name — also the slug for `content/projects/{name}.md`. */
+  name: string;
+  /** GitHub org or user that owns the repo. */
+  owner: string;
+  /** Short blurb shown on the card. */
+  description: string;
+  /** Deployed site URL (shown as a "live" link). */
+  liveUrl: string;
+  /** GitHub repo URL. */
+  githubUrl: string;
+  /** Primary language badge text. */
+  language: string;
+  /** Topic tags rendered under the description (max 3 shown). */
+  topics: string[];
+}
+
+export const FEATURED_PROJECTS: FeaturedProject[] = [
+  {
+    name: "inkwave",
+    owner: "Ikieguy-Softwaree",
+    description:
+      "AI-powered audiobook platform with realtime voice synthesis, LLM-driven chat, and a custom web player.",
+    liveUrl: "https://inkwave.ikieguy.online",
+    githubUrl: "https://github.com/Ikieguy-Softwaree/inkwave",
+    language: "TypeScript",
+    topics: ["audiobook", "ai", "tts", "react"],
+  },
+  {
+    name: "Loadpro",
+    owner: "Ikieguy-Softwaree",
+    description:
+      "Fastify + React voice AI platform for outbound sales campaigns, lead management, and live WebRTC calls.",
+    liveUrl: "https://loadpro.ikieguy.online",
+    githubUrl: "https://github.com/Ikieguy-Softwaree/Loadpro",
+    language: "TypeScript",
+    topics: ["voice-ai", "fastify", "webrtc", "crm"],
+  },
+];
+
+/**
+ * Look up a featured project by its repo name (case-insensitive, so callers
+ * can pass user-provided input without worrying about exact capitalization).
+ */
+export function findFeaturedProject(name: string): FeaturedProject | undefined {
+  const lower = name.toLowerCase();
+  return FEATURED_PROJECTS.find((p) => p.name.toLowerCase() === lower);
+}

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1774593744811,
+      "tag": "0000_demonic_reptil",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1774594211973,
+      "tag": "0001_swift_cardiac",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1775928394597,
+      "tag": "0002_clumsy_shinobi_shaw",
+      "breakpoints": true
+    }
+  ]
+}
