@@ -75,6 +75,10 @@ export const LIVE_URL_OVERRIDES: Record<string, string> = {
   // sync pipeline can't discover it on its own.
   "tender-opportunity-matching":
     "https://mobile-app-three-kappa.vercel.app/login",
+  // The portfolio itself — this very site. Pointing the card at its own
+  // deployment gives it a real Microlink screenshot instead of the
+  // generative "BD" placeholder.
+  "benjamin-dev": "https://benjamin-dev-pink.vercel.app",
 };
 
 export function getLiveUrlOverride(name: string): string | undefined {
