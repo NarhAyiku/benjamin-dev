@@ -6,7 +6,11 @@ import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
-import { serveStatic, setupVite } from "./vite";
+// NOTE: ./vite imports the `vite` npm package (+ its rollup native binding)
+// at module init. That is fine for local dev/prod Node, but on Vercel's
+// serverless runtime rollup's native binding is not present, so loading
+// this module at cold start crashes the function with MODULE_NOT_FOUND.
+// Import it lazily only when we actually need it.
 
 /**
  * Build the Express app used by BOTH:
@@ -44,10 +48,22 @@ export async function createApp(httpServer?: HttpServer): Promise<Express> {
   // In local Node prod we serve the static build.
   // In serverless (Vercel) we do neither — Vercel's edge serves the static
   // Vite build directly from dist/public.
-  const mode = process.env.NODE_ENV;
-  if (mode === "development" && httpServer) {
+  //
+  // IMPORTANT: the env checks below are written so that esbuild's
+  // constant-folder can eliminate the whole branches when we bundle with
+  // `--define:process.env.NODE_ENV="production"` and
+  // `--define:process.env.VERCEL="1"` (the Vercel build). Don't extract
+  // `process.env.NODE_ENV` into a local — esbuild won't const-propagate
+  // across the assignment, which would leave the branches (and the lazy
+  // `./vite` imports they contain) alive in the bundle. Keeping them
+  // inline lets esbuild fold `"production" === "development"` → `false`
+  // and drop the ./vite imports, which is what prevents the serverless
+  // cold start from pulling in vite + rollup's native binding.
+  if (process.env.NODE_ENV === "development" && httpServer) {
+    const { setupVite } = await import("./vite");
     await setupVite(app, httpServer);
-  } else if (mode === "production" && !process.env.VERCEL) {
+  } else if (process.env.NODE_ENV === "production" && !process.env.VERCEL) {
+    const { serveStatic } = await import("./vite");
     serveStatic(app);
   }
 

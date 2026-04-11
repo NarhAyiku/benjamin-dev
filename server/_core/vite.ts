@@ -3,10 +3,17 @@ import fs from "fs";
 import { type Server } from "http";
 import { nanoid } from "nanoid";
 import path from "path";
-import { createServer as createViteServer } from "vite";
-import viteConfig from "../../vite.config";
+
+// NOTE: the `vite` package and `vite.config` are imported dynamically so
+// that esbuild cannot hoist them to the top of the server bundle. Doing so
+// would cause serverless cold starts (on Vercel) to require `vite` →
+// `rollup` → `@rollup/rollup-linux-x64-gnu`, which isn't installed in
+// serverless environments and crashes the function with MODULE_NOT_FOUND.
 
 export async function setupVite(app: Express, server: Server) {
+  const { createServer: createViteServer } = await import("vite");
+  const viteConfig = (await import("../../vite.config")).default;
+
   const serverOptions = {
     middlewareMode: true,
     hmr: { server },
