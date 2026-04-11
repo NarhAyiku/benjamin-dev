@@ -64,113 +64,134 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+ * Palette ported from https://nadhir.dev/ (Tailwind v3 HSL tokens).
+ * Dark-first: both :root and .dark resolve to the same near-black +
+ * lavender-primary theme so the look is consistent regardless of whether
+ * the app toggles the `dark` class.
+ */
 :root {
-  /* Bauhaus Primary Colors */
+  /* Legacy bauhaus tokens retained (registered in @theme) but remapped
+     to the Nadhir palette so any leftover usage stays on-brand. */
   --bauhaus-red: #EF4444;
   --bauhaus-yellow: #FBBF24;
   --bauhaus-blue: #3B82F6;
-  
-  /* Bauhaus Neutral Colors */
-  --bauhaus-navy: #0F172A;
-  --bauhaus-charcoal: #1E293B;
-  --bauhaus-off-white: #F8FAFC;
-  --bauhaus-gray: #64748B;
-  
-  /* Terminal Theme Colors */
-  --terminal-bg: #0a0e27;
-  --terminal-header-bg: #1a1f3a;
-  --terminal-border: #2d3748;
-  --terminal-text: #e2e8f0;
-  --terminal-text-muted: #a0aec0;
-  --terminal-text-dim: #718096;
-  --terminal-accent: #10b981;
-  --terminal-accent-bright: #34d399;
-  
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
+  --bauhaus-navy: hsl(240 10% 3.9%);
+  --bauhaus-charcoal: hsl(240 3.7% 15.9%);
+  --bauhaus-off-white: hsl(0 0% 98%);
+  --bauhaus-gray: hsl(240 5% 64.9%);
+
+  /* Terminal theme kept for existing .terminal-* utilities, tinted lavender */
+  --terminal-bg: hsl(240 10% 3.9%);
+  --terminal-header-bg: hsl(240 6% 10%);
+  --terminal-border: hsl(240 3.7% 15.9%);
+  --terminal-text: hsl(0 0% 98%);
+  --terminal-text-muted: hsl(240 5% 64.9%);
+  --terminal-text-dim: hsl(240 5% 45%);
+  --terminal-accent: hsl(263 77% 73%);
+  --terminal-accent-bright: hsl(263 85% 80%);
+
+  /* Nadhir.dev mesh-gradient stops (used by .mesh-gradient utility) */
+  --mesh-red: hsl(0 100% 50% / 0.3);
+  --mesh-purple: hsl(262 100% 59% / 0.38);
+  --mesh-blue: hsl(198 100% 50% / 0.62);
+  --mesh-orange: hsl(34 100% 65% / 0.37);
+
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+
+  /* shadcn tokens — exact Nadhir dark values */
+  --background: hsl(0 0% 3%);
+  --foreground: hsl(0 0% 98%);
+  --card: hsl(240 10% 3.9%);
+  --card-foreground: hsl(0 0% 98%);
+  --popover: hsl(240 10% 3.9%);
+  --popover-foreground: hsl(0 0% 98%);
+  --primary: hsl(263 77% 73%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(240 3.7% 15.9%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --muted: hsl(240 3.7% 15.9%);
+  --muted-foreground: hsl(240 5% 64.9%);
+  --accent: hsl(240 3.7% 15.9%);
+  --accent-foreground: hsl(0 0% 98%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(240 3.7% 15.9%);
+  --input: hsl(240 3.7% 15.9%);
+  --ring: hsl(263 77% 73%);
+
+  --chart-1: hsl(263 77% 73%);
+  --chart-2: hsl(198 100% 50%);
+  --chart-3: hsl(262 100% 59%);
+  --chart-4: hsl(34 100% 65%);
+  --chart-5: hsl(0 100% 50%);
+
+  --sidebar: hsl(240 10% 3.9%);
+  --sidebar-foreground: hsl(0 0% 98%);
+  --sidebar-primary: hsl(263 77% 73%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(0 0% 98%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(263 77% 73%);
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --background: hsl(0 0% 3%);
+  --foreground: hsl(0 0% 98%);
+  --card: hsl(240 10% 3.9%);
+  --card-foreground: hsl(0 0% 98%);
+  --popover: hsl(240 10% 3.9%);
+  --popover-foreground: hsl(0 0% 98%);
+  --primary: hsl(263 77% 73%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(240 3.7% 15.9%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --muted: hsl(240 3.7% 15.9%);
+  --muted-foreground: hsl(240 5% 64.9%);
+  --accent: hsl(240 3.7% 15.9%);
+  --accent-foreground: hsl(0 0% 98%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(240 3.7% 15.9%);
+  --input: hsl(240 3.7% 15.9%);
+  --ring: hsl(263 77% 73%);
+  --chart-1: hsl(263 77% 73%);
+  --chart-2: hsl(198 100% 50%);
+  --chart-3: hsl(262 100% 59%);
+  --chart-4: hsl(34 100% 65%);
+  --chart-5: hsl(0 100% 50%);
+  --sidebar: hsl(240 10% 3.9%);
+  --sidebar-foreground: hsl(0 0% 98%);
+  --sidebar-primary: hsl(263 77% 73%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(0 0% 98%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(263 77% 73%);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    color-scheme: dark;
+  }
   body {
-    @apply bg-bauhaus-navy text-bauhaus-off-white;
-    font-family: 'Inter', 'Space Grotesk', sans-serif;
+    @apply bg-background text-foreground;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Futura PT', 'Space Grotesk', sans-serif;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
-  code, pre {
-    font-family: 'IBM Plex Mono', 'Roboto Mono', monospace;
+  code, pre, kbd, samp {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -233,6 +254,69 @@
   }
 
   .terminal-nav-button:hover {
-    background-color: rgba(16, 185, 129, 0.1);
+    background-color: hsl(263 77% 73% / 0.1);
+  }
+
+  /* ---- Nadhir.dev signature utilities ---- */
+
+  /* Gradient headline text — fades from primary lavender into black */
+  .gradient-text {
+    background-color: hsl(var(--primary));
+    background-image: linear-gradient(180deg, hsl(263 77% 73%) 0, #000 200%);
+    background-size: 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gradient-text-white {
+    background-image: linear-gradient(180deg, hsl(0 0% 100%) 0, hsl(0 0% 55%) 100%);
+    background-size: 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Subtle radial tint card backgrounds */
+  .bg-gradient-primary {
+    background-image:
+      radial-gradient(146.13% 118.42% at 50% -15.5%, hsl(263 77% 73% / 0.06) 0, hsl(263 77% 73% / 0) 99.59%),
+      linear-gradient(200deg, hsl(263 77% 73% / 0) 0, hsl(263 77% 73% / 0.04) 100%);
+  }
+
+  .bg-gradient-gray {
+    background-image:
+      radial-gradient(146.13% 118.42% at 50% -15.5%, hsl(0 0% 100% / 0.04) 0, hsl(0 0% 100% / 0) 99.59%),
+      linear-gradient(180deg, hsl(240 30% 27% / 0) 0, hsl(240 30% 15% / 0.04) 100%);
+  }
+
+  /* Mesh gradient backdrop — four blurred color blobs */
+  .mesh-gradient {
+    position: relative;
+    isolation: isolate;
+  }
+  .mesh-gradient::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(at 20% 20%, hsl(262 100% 59% / 0.38) 0, transparent 50%),
+      radial-gradient(at 80% 10%, hsl(198 100% 50% / 0.42) 0, transparent 55%),
+      radial-gradient(at 75% 80%, hsl(0 100% 50% / 0.25) 0, transparent 50%),
+      radial-gradient(at 15% 90%, hsl(34 100% 65% / 0.30) 0, transparent 55%);
+    filter: blur(80px);
+    opacity: 0.9;
+  }
+
+  /* Square grid pattern overlay (replaces /square.svg with CSS) */
+  .bg-square-pattern {
+    background-image:
+      linear-gradient(hsl(0 0% 100% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(0 0% 100% / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }

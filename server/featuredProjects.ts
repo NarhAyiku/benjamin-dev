@@ -54,5 +54,29 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
  */
 export function findFeaturedProject(name: string): FeaturedProject | undefined {
   const lower = name.toLowerCase();
-  return FEATURED_PROJECTS.find((p) => p.name.toLowerCase() === lower);
+  return FEATURED_PROJECTS.find(p => p.name.toLowerCase() === lower);
+}
+
+/**
+ * Manual liveUrl overrides for repos that ARE deployed somewhere public but
+ * whose GitHub `homepage` field isn't set, so the sync pipeline can't see it.
+ *
+ * Use this for:
+ *   - Vercel/Netlify/Fly previews on external deploy platforms
+ *   - Apps whose repo metadata you don't want to edit
+ *   - One-off launches before you wire the homepage field
+ *
+ * Keys are case-insensitive repo names. If you feature a project by also
+ * adding it to FEATURED_PROJECTS above, put the liveUrl there instead —
+ * this map is for non-featured projects that still deserve a live-site link.
+ */
+export const LIVE_URL_OVERRIDES: Record<string, string> = {
+  // Deployed on Vercel; the repo's GitHub `homepage` field is unset so the
+  // sync pipeline can't discover it on its own.
+  "tender-opportunity-matching":
+    "https://mobile-app-three-kappa.vercel.app/login",
+};
+
+export function getLiveUrlOverride(name: string): string | undefined {
+  return LIVE_URL_OVERRIDES[name.toLowerCase()];
 }

@@ -1,7 +1,30 @@
-import axios from 'axios';
+import axios from "axios";
 
-const GITHUB_API_BASE = 'https://api.github.com';
-const GITHUB_USERNAME = 'NarhAyiku';
+const GITHUB_API_BASE = "https://api.github.com";
+const GITHUB_USERNAME = "NarhAyiku";
+
+/**
+ * Build default headers for GitHub API requests.
+ *
+ * Without a token the API caps at 60 requests/hour/IP (unauthenticated tier),
+ * which we hit easily in dev with hot-reloads + the client's 5-min refetch +
+ * anyone else on the same VPS IP. With a token the cap jumps to 5000/hour.
+ *
+ * Set `GITHUB_TOKEN` (or `GH_TOKEN`) in the server env. Any classic PAT with
+ * `public_repo` scope is enough since we only read public repos. A fine-grained
+ * PAT scoped to read-only "Public repositories" works too.
+ */
+function githubHeaders(accept: string): Record<string, string> {
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+  const headers: Record<string, string> = {
+    Accept: accept,
+    "User-Agent": "bbc-terminal-portfolio",
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
 
 export interface GitHubRepo {
   id: number;
@@ -23,13 +46,11 @@ export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
       `${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/repos`,
       {
         params: {
-          sort: 'updated',
-          direction: 'desc',
+          sort: "updated",
+          direction: "desc",
           per_page: 100,
         },
-        headers: {
-          'Accept': 'application/vnd.github.v3+json',
-        },
+        headers: githubHeaders("application/vnd.github.v3+json"),
         timeout: 10000,
       }
     );
@@ -45,7 +66,7 @@ export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
       topics: repo.topics || [],
     }));
   } catch (error) {
-    console.error('[GitHub API] Failed to fetch repositories:', error);
+    console.error("[GitHub API] Failed to fetch repositories:", error);
     throw error;
   }
 }
@@ -64,21 +85,19 @@ export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
  */
 export async function fetchGitHubReadme(
   repoName: string,
-  owner: string = GITHUB_USERNAME,
+  owner: string = GITHUB_USERNAME
 ): Promise<string | null> {
   try {
     const response = await axios.get(
       `${GITHUB_API_BASE}/repos/${owner}/${repoName}/readme`,
       {
-        headers: {
-          // raw media type returns the markdown body directly
-          'Accept': 'application/vnd.github.v3.raw',
-        },
+        // raw media type returns the markdown body directly
+        headers: githubHeaders("application/vnd.github.v3.raw"),
         timeout: 10000,
         // We want to handle 404 ourselves rather than throw
-        validateStatus: (status) => status === 200 || status === 404,
-        responseType: 'text',
-        transformResponse: [(data) => data],
+        validateStatus: status => status === 200 || status === 404,
+        responseType: "text",
+        transformResponse: [data => data],
       }
     );
 
@@ -86,10 +105,13 @@ export async function fetchGitHubReadme(
       return null;
     }
 
-    const content = typeof response.data === 'string' ? response.data : '';
+    const content = typeof response.data === "string" ? response.data : "";
     return content.length > 0 ? content : null;
   } catch (error) {
-    console.error(`[GitHub API] Failed to fetch README for ${owner}/${repoName}:`, error);
+    console.error(
+      `[GitHub API] Failed to fetch README for ${owner}/${repoName}:`,
+      error
+    );
     throw error;
   }
 }
@@ -102,9 +124,7 @@ export async function fetchGitHubRepo(repoName: string): Promise<GitHubRepo> {
     const response = await axios.get(
       `${GITHUB_API_BASE}/repos/${GITHUB_USERNAME}/${repoName}`,
       {
-        headers: {
-          'Accept': 'application/vnd.github.v3+json',
-        },
+        headers: githubHeaders("application/vnd.github.v3+json"),
         timeout: 10000,
       }
     );
@@ -121,7 +141,10 @@ export async function fetchGitHubRepo(repoName: string): Promise<GitHubRepo> {
       topics: repo.topics || [],
     };
   } catch (error) {
-    console.error(`[GitHub API] Failed to fetch repository ${repoName}:`, error);
+    console.error(
+      `[GitHub API] Failed to fetch repository ${repoName}:`,
+      error
+    );
     throw error;
   }
 }

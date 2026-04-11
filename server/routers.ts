@@ -11,7 +11,11 @@ import {
   getProjectReadme,
 } from "./db";
 import { loadLocalReadme } from "./readmeFallback";
-import { FEATURED_PROJECTS, findFeaturedProject } from "./featuredProjects";
+import {
+  FEATURED_PROJECTS,
+  findFeaturedProject,
+  getLiveUrlOverride,
+} from "./featuredProjects";
 
 /**
  * Shape of a project as rendered by the frontend card. Both the live GitHub
@@ -74,28 +78,51 @@ export const appRouter = router({
 
   github: router({
     repos: publicProcedure.query(async (): Promise<PublicProject[]> => {
+      // Apply manual liveUrl overrides on top of whatever the sync returns,
+      // so repos without a GitHub `homepage` field can still advertise a
+      // deployed site (see LIVE_URL_OVERRIDES in featuredProjects.ts).
+      const applyOverrides = (
+        repos: readonly PublicProject[]
+      ): PublicProject[] =>
+        repos.map(repo => {
+          const override = getLiveUrlOverride(repo.name);
+          return override ? { ...repo, liveUrl: override } : repo;
+        });
+
       try {
         // Try to fetch from GitHub and sync to database
         const freshRepos = await fetchGitHubRepos();
         await syncGitHubProjects(freshRepos);
-        return [...featuredAsProjects, ...(freshRepos as unknown as PublicProject[])];
+        return [
+          ...featuredAsProjects,
+          ...applyOverrides(freshRepos as unknown as PublicProject[]),
+        ];
       } catch (error) {
-        console.error('[GitHub Router] Failed to fetch repos, falling back to cache:', error);
+        console.error(
+          "[GitHub Router] Failed to fetch repos, falling back to cache:",
+          error
+        );
         // Fall back to cached data
         const cached = await getGitHubProjects();
-        return [...featuredAsProjects, ...(cached as unknown as PublicProject[])];
+        return [
+          ...featuredAsProjects,
+          ...applyOverrides(cached as unknown as PublicProject[]),
+        ];
       }
     }),
     repo: publicProcedure
       .input((val: unknown) => {
-        if (typeof val === 'string') return val;
-        throw new Error('Expected string');
+        if (typeof val === "string") return val;
+        throw new Error("Expected string");
       })
       .query(async ({ input }) => {
         try {
           return await fetchGitHubRepo(input);
         } catch (error) {
-          console.error(`[GitHub Router] Failed to fetch repo ${input}:`, error);
+          console.error(
+            `[GitHub Router] Failed to fetch repo ${input}:`,
+            error
+          );
           throw error;
         }
       }),
@@ -117,12 +144,18 @@ export const appRouter = router({
             try {
               await upsertProjectReadme(name, fresh, "github");
             } catch (cacheErr) {
-              console.warn(`[GitHub Router] Failed to cache README for ${name}:`, cacheErr);
+              console.warn(
+                `[GitHub Router] Failed to cache README for ${name}:`,
+                cacheErr
+              );
             }
             return { content: fresh, source: "github" };
           }
         } catch (err) {
-          console.warn(`[GitHub Router] Live README fetch failed for ${name}, falling back:`, err);
+          console.warn(
+            `[GitHub Router] Live README fetch failed for ${name}, falling back:`,
+            err
+          );
         }
 
         // 2. Try DB cache.
@@ -138,8 +171,11 @@ export const appRouter = router({
         const local = await loadLocalReadme(name);
         if (local) {
           // Fire-and-forget persist so subsequent requests hit the cache.
-          upsertProjectReadme(name, local, "local").catch((cacheErr) => {
-            console.warn(`[GitHub Router] Failed to cache local README for ${name}:`, cacheErr);
+          upsertProjectReadme(name, local, "local").catch(cacheErr => {
+            console.warn(
+              `[GitHub Router] Failed to cache local README for ${name}:`,
+              cacheErr
+            );
           });
           return { content: local, source: "local" };
         }

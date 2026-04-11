@@ -1,22 +1,55 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import About from '@/components/sections/About';
-import Projects from '@/components/sections/Projects';
-import Contact from '@/components/sections/Contact';
+import { useState } from "react";
+import {
+  Brain,
+  Code2,
+  FolderGit2,
+  Github,
+  Linkedin,
+  Mail,
+  MessageSquare,
+  Palette,
+  Sparkles,
+} from "lucide-react";
+import About from "@/components/sections/About";
+import Projects from "@/components/sections/Projects";
+import Contact from "@/components/sections/Contact";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
-type Section = 'home' | 'about' | 'projects' | 'contact';
+type Section = "home" | "about" | "projects" | "contact";
+
+interface NavButtonProps {
+  label: string;
+  section: Section;
+  active: boolean;
+  onSelect: (section: Section) => void;
+}
+
+function NavButton({ label, section, active, onSelect }: NavButtonProps) {
+  return (
+    <button
+      onClick={() => onSelect(section)}
+      className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+        active ? "text-primary" : "text-muted-foreground hover:text-foreground"
+      }`}
+    >
+      {label}
+    </button>
+  );
+}
 
 export default function Home() {
-  const [currentSection, setCurrentSection] = useState<Section>('home');
+  const [currentSection, setCurrentSection] = useState<Section>("home");
 
   const renderSection = () => {
     switch (currentSection) {
-      case 'about':
+      case "about":
         return <About />;
-      case 'projects':
+      case "projects":
         return <Projects />;
-      case 'contact':
+      case "contact":
         return <Contact />;
       default:
         return <HomeSection onNavigate={setCurrentSection} />;
@@ -24,167 +57,264 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-terminal-bg text-terminal-text font-mono">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-terminal-bg border-b border-terminal-border">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <span className="text-terminal-accent font-bold">$ portfolio</span>
-          
-          <div className="flex gap-4">
-            <button
-              onClick={() => setCurrentSection('home')}
-              className={`transition-colors ${
-                currentSection === 'home'
-                  ? 'text-terminal-accent-bright'
-                  : 'text-terminal-text-muted hover:text-terminal-accent'
-              }`}
-            >
-              home
-            </button>
-            <button
-              onClick={() => setCurrentSection('about')}
-              className={`transition-colors ${
-                currentSection === 'about'
-                  ? 'text-terminal-accent-bright'
-                  : 'text-terminal-text-muted hover:text-terminal-accent'
-              }`}
-            >
-              about
-            </button>
-            <button
-              onClick={() => setCurrentSection('projects')}
-              className={`transition-colors ${
-                currentSection === 'projects'
-                  ? 'text-terminal-accent-bright'
-                  : 'text-terminal-text-muted hover:text-terminal-accent'
-              }`}
-            >
-              projects
-            </button>
-            <button
-              onClick={() => setCurrentSection('contact')}
-              className={`transition-colors ${
-                currentSection === 'contact'
-                  ? 'text-terminal-accent-bright'
-                  : 'text-terminal-text-muted hover:text-terminal-accent'
-              }`}
-            >
-              contact
-            </button>
+      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/60">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+          <button
+            onClick={() => setCurrentSection("home")}
+            className="font-bold text-lg tracking-tight"
+          >
+            <span className="gradient-text">Benjamin.dev</span>
+          </button>
+
+          <div className="flex items-center gap-1">
+            <NavButton
+              label="Home"
+              section="home"
+              active={currentSection === "home"}
+              onSelect={setCurrentSection}
+            />
+            <NavButton
+              label="About"
+              section="about"
+              active={currentSection === "about"}
+              onSelect={setCurrentSection}
+            />
+            <NavButton
+              label="Projects"
+              section="projects"
+              active={currentSection === "projects"}
+              onSelect={setCurrentSection}
+            />
+            <NavButton
+              label="Contact"
+              section="contact"
+              active={currentSection === "contact"}
+              onSelect={setCurrentSection}
+            />
           </div>
         </div>
       </nav>
 
       {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-4 py-8">
+      <main className="max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-16">
         {renderSection()}
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-terminal-border mt-12 py-8">
-        <div className="max-w-6xl mx-auto px-4 text-center text-terminal-text-muted text-sm">
-          <p>© 2026 Benjamin Narh. All rights reserved.</p>
-          <p className="mt-2">v0.1.0</p>
+      <footer className="border-t border-border/60 mt-16">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 flex flex-col md:flex-row items-center md:items-start justify-between gap-6 text-sm text-muted-foreground">
+          <div className="text-center md:text-left space-y-1">
+            <p className="font-semibold text-foreground">Benjamin Narh</p>
+            <p>Based in Accra, Ghana · v0.1.0</p>
+            <p>© 2026 All rights reserved.</p>
+          </div>
+          <div className="text-center md:text-right space-y-3">
+            <p>Built with React, Vite, Tailwind v4 &amp; shadcn/ui.</p>
+            <div className="flex gap-3 justify-center md:justify-end">
+              <a
+                href="https://github.com/NarhAyiku"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors"
+                aria-label="GitHub"
+              >
+                <Github className="size-4" />
+              </a>
+              <a
+                href="https://linkedin.com/in/benjamin-narh-064420356"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="size-4" />
+              </a>
+              <a
+                href="mailto:ayikunarhbenjamin@gmail.com"
+                className="text-muted-foreground hover:text-primary transition-colors"
+                aria-label="Email"
+              >
+                <Mail className="size-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
   );
 }
 
-function HomeSection({ onNavigate }: { onNavigate: (section: Section) => void }) {
-  const [asciiArt, setAsciiArt] = useState('');
+interface HomeSectionProps {
+  onNavigate: (section: Section) => void;
+}
 
-  useEffect(() => {
-    fetch('/ascii_portrait.txt')
-      .then(res => res.text())
-      .then(text => setAsciiArt(text))
-      .catch(err => console.error('Failed to load ASCII art:', err));
-  }, []);
-
+function HomeSection({ onNavigate }: HomeSectionProps) {
   return (
-    <div className="space-y-8">
-      {/* Header with ASCII Art */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Left: Text */}
-        <div className="space-y-6">
-          <div>
-            <h1 className="text-4xl md:text-5xl font-bold text-terminal-accent-bright mb-2">
-              Benjamin Narh
-            </h1>
-            <p className="text-terminal-text-muted">AI & Software Engineer</p>
-          </div>
+    <div className="space-y-20 md:space-y-28">
+      {/* ─────────────── HERO ─────────────── */}
+      <section className="relative mesh-gradient bg-square-pattern -mx-4 md:-mx-6 px-6 md:px-12 py-20 md:py-32 rounded-2xl overflow-hidden">
+        <div className="relative z-10 max-w-3xl mx-auto text-center space-y-8">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05]">
+            <span className="text-foreground">Hey, I&apos;m </span>
+            <span className="gradient-text">Benjamin</span>
+            <span className="text-foreground"> </span>
+            <Sparkles className="inline-block size-8 md:size-12 text-primary mb-2" />
+            <br />
+            <span className="text-foreground">An </span>
+            <span className="gradient-text">AI &amp; Software Engineer</span>
+          </h1>
 
-          <p className="text-terminal-text leading-relaxed max-w-md">
-            Building intelligent systems and elegant software solutions. Passionate about AI, web development, and creating technology that makes a difference.
+          <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto">
+            <span className="font-semibold text-foreground">
+              A fullstack developer
+            </span>{" "}
+            with solid foundations in{" "}
+            <span className="font-semibold text-foreground">AI</span>,
+            passionate about crafting intelligent systems and elegant software
+            that sits at the intersection of creativity and engineering.
           </p>
 
-          <div className="flex gap-4 flex-wrap">
-            <button
-              onClick={() => onNavigate('projects')}
-              className="px-6 py-2 bg-terminal-accent text-terminal-bg hover:bg-terminal-accent-bright transition-colors font-bold"
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Button size="lg" onClick={() => onNavigate("contact")}>
+              <MessageSquare className="size-4" />
+              Contact Me
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={() => onNavigate("projects")}
             >
-              view projects
-            </button>
-            <button
-              onClick={() => onNavigate('contact')}
-              className="px-6 py-2 border border-terminal-accent text-terminal-accent hover:bg-terminal-accent hover:text-terminal-bg transition-colors font-bold"
-            >
-              get in touch
-            </button>
+              <FolderGit2 className="size-4" />
+              View Projects
+            </Button>
+
+            <div className="hidden sm:block w-px h-8 bg-border mx-1" />
+
+            <div className="flex items-center gap-1">
+              <a
+                href="https://github.com/NarhAyiku"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="size-9 grid place-items-center rounded-md border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+                aria-label="GitHub"
+              >
+                <Github className="size-4" />
+              </a>
+              <a
+                href="https://linkedin.com/in/benjamin-narh-064420356"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="size-9 grid place-items-center rounded-md border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="size-4" />
+              </a>
+              <a
+                href="mailto:ayikunarhbenjamin@gmail.com"
+                className="size-9 grid place-items-center rounded-md border border-border/60 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+                aria-label="Email"
+              >
+                <Mail className="size-4" />
+              </a>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Right: ASCII Art */}
-        <div className="flex items-center justify-center overflow-x-auto">
-          <pre className="font-mono text-[5px] sm:text-[6px] md:text-[7px] lg:text-[8px] leading-none text-terminal-accent select-none whitespace-pre">
-            {asciiArt}
-          </pre>
+      {/* ─────────────── SKILLS / "BUILDING DIGITAL EXPERIENCES" ─────────────── */}
+      <section className="space-y-10">
+        <div className="space-y-3 max-w-3xl">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
+            Building <span className="gradient-text">Digital Experiences</span>
+          </h2>
+          <p className="text-muted-foreground text-base md:text-lg">
+            I specialize in creating intelligent systems and high-quality
+            applications that stand out — from model training to shipping the
+            UI.
+          </p>
         </div>
-      </div>
 
-      {/* Divider */}
-      <div className="border-t border-terminal-border"></div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+          <Card className="bg-gradient-primary border-border/60 rounded-xl p-6 space-y-4 hover:border-primary/40 transition-colors">
+            <div className="size-11 rounded-lg bg-primary/10 border border-primary/30 grid place-items-center">
+              <Brain className="size-5 text-primary" />
+            </div>
+            <h3 className="text-xl font-semibold tracking-tight">
+              What I Can Do
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              I can help you develop solutions that will help you grow your
+              impact:
+            </p>
+            <ul className="text-sm space-y-1.5 text-foreground/80">
+              <li>• AI &amp; ML Systems</li>
+              <li>• Full-stack Web Development</li>
+              <li>• Intelligent Automation</li>
+              <li>• Data Pipelines &amp; NLP</li>
+              <li>• API Integration</li>
+            </ul>
+          </Card>
 
-      {/* Skills Section */}
-      <div className="space-y-4">
-        <h2 className="text-2xl font-bold text-terminal-accent-bright">$ skills</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div>
-            <h3 className="text-terminal-accent font-bold mb-2">AI & ML</h3>
-            <p className="text-terminal-text-muted text-sm">
-              Machine learning, NLP, deep learning, and intelligent system design
+          <Card className="bg-gradient-primary border-border/60 rounded-xl p-6 space-y-4 hover:border-primary/40 transition-colors">
+            <div className="size-11 rounded-lg bg-primary/10 border border-primary/30 grid place-items-center">
+              <Code2 className="size-5 text-primary" />
+            </div>
+            <h3 className="text-xl font-semibold tracking-tight">
+              Tools I Use
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              I live the latest tools and technologies to build functional and
+              scalable products:
             </p>
-          </div>
-          <div>
-            <h3 className="text-terminal-accent font-bold mb-2">Web Development</h3>
-            <p className="text-terminal-text-muted text-sm">
-              Full-stack development with React, Node.js, and modern frameworks
+            <ul className="text-sm space-y-1.5 text-foreground/80">
+              <li>
+                • <span className="text-primary">Frontend:</span> React,
+                Next.js, Tailwind, TypeScript
+              </li>
+              <li>
+                • <span className="text-primary">Backend:</span> Node.js,
+                Python, Express, tRPC
+              </li>
+              <li>
+                • <span className="text-primary">AI/ML:</span> PyTorch, HF
+                Transformers, LangChain
+              </li>
+              <li>
+                • <span className="text-primary">Data:</span> PostgreSQL, MySQL,
+                Drizzle
+              </li>
+            </ul>
+          </Card>
+
+          <Card className="bg-gradient-primary border-border/60 rounded-xl p-6 space-y-4 hover:border-primary/40 transition-colors">
+            <div className="size-11 rounded-lg bg-primary/10 border border-primary/30 grid place-items-center">
+              <Palette className="size-5 text-primary" />
+            </div>
+            <h3 className="text-xl font-semibold tracking-tight">
+              AI &amp; Design
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              I&apos;m an engineer first, designer second. I build interfaces
+              that feel clean and modern:
             </p>
-          </div>
-          <div>
-            <h3 className="text-terminal-accent font-bold mb-2">Automation</h3>
-            <p className="text-terminal-text-muted text-sm">
-              Building tools and systems to automate complex workflows
-            </p>
-          </div>
+            <ul className="text-sm space-y-1.5 text-foreground/80">
+              <li>• User-Centered Design</li>
+              <li>• Modern &amp; Clean UI</li>
+              <li>• Responsive Layouts</li>
+              <li>• Prompt-Driven UX</li>
+            </ul>
+          </Card>
         </div>
-      </div>
 
-      {/* Divider */}
-      <div className="border-t border-terminal-border"></div>
-
-      {/* CTA */}
-      <div className="space-y-4">
-        <p className="text-terminal-text-muted">
-          <span className="text-terminal-accent">$</span> Interested in working together? Let's build something amazing.
-        </p>
-        <button
-          onClick={() => onNavigate('contact')}
-          className="text-terminal-accent hover:text-terminal-accent-bright transition-colors font-bold"
-        >
-          → contact me
-        </button>
-      </div>
+        <div className="flex justify-end">
+          <Button variant="outline" onClick={() => onNavigate("projects")}>
+            <FolderGit2 className="size-4" />
+            View My Projects
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }

@@ -106,6 +106,12 @@ temp/
 *.sqlite
 *.sqlite3
 
+# Local Claude Code skill/plugin assets (installed via uipro-cli, ECC, etc.)
+.claude/
+
+# Vercel build + link state
+.vercel/
+
 # Webdev artifacts (checkpoint zips, migrations, etc.)
 .webdev/
 
