@@ -1,12 +1,58 @@
 import "dotenv/config";
-import express from "express";
-import { createServer } from "http";
+import express, { type Express } from "express";
+import { createServer, type Server as HttpServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+
+/**
+ * Build the Express app used by BOTH:
+ *   - the local dev/prod Node server (see startServer below)
+ *   - the Vercel serverless entrypoint at api/index.ts
+ *
+ * This factory intentionally does NOT call `.listen()` so the same app can
+ * be handed to `http.createServer()` or passed to a serverless runtime that
+ * treats it as a request handler.
+ *
+ * Pass a pre-created `http.Server` when you need WebSocket upgrades or HMR
+ * (the dev path does that); in serverless we never need it, so the
+ * serverless entry omits the argument.
+ */
+export async function createApp(httpServer?: HttpServer): Promise<Express> {
+  const app = express();
+
+  // Body parsers — generous limit to match the existing upload flow.
+  app.use(express.json({ limit: "50mb" }));
+  app.use(express.urlencoded({ limit: "50mb", extended: true }));
+
+  // OAuth callback under /api/oauth/callback
+  registerOAuthRoutes(app);
+
+  // tRPC API
+  app.use(
+    "/api/trpc",
+    createExpressMiddleware({
+      router: appRouter,
+      createContext,
+    })
+  );
+
+  // In dev we attach Vite middleware (needs the underlying http.Server for HMR).
+  // In local Node prod we serve the static build.
+  // In serverless (Vercel) we do neither — Vercel's edge serves the static
+  // Vite build directly from dist/public.
+  const mode = process.env.NODE_ENV;
+  if (mode === "development" && httpServer) {
+    await setupVite(app, httpServer);
+  } else if (mode === "production" && !process.env.VERCEL) {
+    serveStatic(app);
+  }
+
+  return app;
+}
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -28,27 +74,9 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 }
 
 async function startServer() {
-  const app = express();
-  const server = createServer(app);
-  // Configure body parser with larger size limit for file uploads
-  app.use(express.json({ limit: "50mb" }));
-  app.use(express.urlencoded({ limit: "50mb", extended: true }));
-  // OAuth callback under /api/oauth/callback
-  registerOAuthRoutes(app);
-  // tRPC API
-  app.use(
-    "/api/trpc",
-    createExpressMiddleware({
-      router: appRouter,
-      createContext,
-    })
-  );
-  // development mode uses Vite, production mode uses static files
-  if (process.env.NODE_ENV === "development") {
-    await setupVite(app, server);
-  } else {
-    serveStatic(app);
-  }
+  const httpServer = createServer();
+  const app = await createApp(httpServer);
+  httpServer.on("request", app);
 
   const preferredPort = parseInt(process.env.PORT || "3000");
   const port = await findAvailablePort(preferredPort);
@@ -57,9 +85,14 @@ async function startServer() {
     console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
   }
 
-  server.listen(port, () => {
+  httpServer.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
   });
 }
 
-startServer().catch(console.error);
+// Only start the long-running server when NOT running under Vercel.
+// In Vercel, api/index.ts imports `createApp` and hands the Express
+// instance to the serverless runtime instead — nobody calls startServer.
+if (!process.env.VERCEL) {
+  startServer().catch(console.error);
+}
