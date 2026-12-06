@@ -5,7 +5,10 @@ import { buildProjectList } from "../../../../server/projectList";
 import savedProjects from "../../../../server/savedProjects.json";
 
 const ROOT = path.resolve(import.meta.dirname, "../../../..");
-const PICTURE = /!\[[^\]]+\]\((\/[^)]+)\)/g;
+const PICTURE = /<img src="(\/[^"]+)" alt="[^"]+"/g;
+// The same opening for every project: logo, name, tagline, then a big picture.
+const OPENING =
+  /^<div align="center">\n\n<img src="[^"]+badge\.webp" alt="[^"]+" width="96">\n\n# .+\n\n\*\*.+\*\*\n\n[\s\S]*?width="100%">\n\n<\/div>\n/;
 // Setup steps, settings and work status are for developers, not visitors.
 const DEVELOPER_TALK =
   /```|localhost|\.env\b|\/admin\b|npm |pnpm |API key|webhook|TODO|blocked|private repo|code is private/i;
@@ -24,6 +27,10 @@ describe.each(buildProjectList(savedProjects).map(project => project.name))(
 
       expect(pictures).not.toEqual([]);
       expect(missing).toEqual([]);
+    });
+
+    it("opens with its logo, name, tagline and a big picture", () => {
+      expect(text).toMatch(OPENING);
     });
 
     it("leaves out developer talk", () => {

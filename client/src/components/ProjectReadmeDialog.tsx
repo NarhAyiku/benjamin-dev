@@ -143,7 +143,7 @@ export default function ProjectReadmeDialog({
                 "prose-headings:text-foreground prose-headings:font-semibold prose-headings:tracking-tight",
                 "prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg",
                 "prose-p:text-muted-foreground prose-p:leading-relaxed",
-                "prose-a:text-primary hover:prose-a:text-primary/80 prose-a:underline prose-a:underline-offset-4 prose-img:my-0",
+                "prose-a:text-primary hover:prose-a:text-primary/80 prose-a:underline prose-a:underline-offset-4 prose-img:my-4",
                 "prose-strong:text-foreground",
                 "prose-code:text-primary prose-code:bg-muted/60 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none",
                 "prose-pre:bg-muted/40 prose-pre:border prose-pre:border-border/60 prose-pre:text-foreground",
