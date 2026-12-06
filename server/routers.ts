@@ -19,6 +19,7 @@ import { loadLocalReadme } from "./readmeFallback";
 import { resolveReadmeLinks } from "./readmeLinks";
 import { findFeaturedProject } from "./featuredProjects";
 import { buildProjectList, type PublicProject } from "./projectList";
+import savedProjects from "./savedProjects.json";
 
 const readmeInput = z.object({
   name: z
@@ -59,9 +60,9 @@ export const appRouter = router({
           "[GitHub Router] Failed to fetch repos, falling back to cache:",
           error
         );
-        // Fall back to cached data
+        // Fall back to the database, then to the list saved in the repo.
         const cached = await getGitHubProjects();
-        return buildProjectList(cached);
+        return buildProjectList(cached.length > 0 ? cached : savedProjects);
       }
     }),
     repo: publicProcedure

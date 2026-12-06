@@ -1,22 +1,16 @@
 status: approved
 
-# Launch fixes and the folder workflow
+# Elevate the black and lavender design
 
-- **Lane:** fix
-- **Why:** the live site works, but it has dead links, placeholder metadata, a heavy page, unbacked numbers and vulnerable packages.
+- **Lane:** redesign
+- **Why:** the owner likes the current look and asked for it to be elevated, alongside the green ASCII version.
 
 ## Changes
-1. Set up this workspace. Proof: `links.py` finds no broken links, and a fresh agent can find its way.
-2. Remove GitHub links to private repos. Proof: every project link returns 200.
-3. Add a real title, description, share image and icon, and remove the unconfigured analytics tag. Proof: `check:site`.
-4. Keep editor tooling out of the build and load the README viewer on demand. Proof: the size limits in `check:site`.
-5. Use each repo's homepage as its live link, hide coursework and the profile repo, and read cached topics correctly. Proof: `server/projectList.test.ts`.
-6. Replace the stats with counts from the project feed. Proof: they match the Projects page.
-7. Update vulnerable packages. Proof: `pnpm audit --prod` shows nothing critical or high.
+1. Keep the glowing hero card, grid, lavender and greeting, and add the ASCII portrait. Proof: screenshots at five widths.
+2. Lead with real project screenshots instead of three equal icon cards. Proof: the Projects section.
+3. Make it one page, with `/work`, `/about` and `/contact` as real addresses. Proof: a browser test opens each one.
+4. Replace the mail form with a copy button, and stop using the third-party screenshot service. Proof: browser test.
+5. Use a saved project list when GitHub is unavailable. Proof: `server/projectFallback.test.ts`.
 
 ## Not changing
-- The visual design. The redesign is the next run.
-
-## Added during the build
-- Phones scrolled sideways because the menu was too wide. Proof: no overflow from 320 to 1440 px.
-- README images with relative paths were broken. Proof: `server/readmeLinks.test.ts`.
+- Hidden repos and contact details.

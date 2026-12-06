@@ -1,29 +1,22 @@
 status: open
 
-# Launch fixes and a folder-based workflow
+# Elevated black and lavender design
 
-**Merging this deploys the live site**, because Vercel is connected to this repo.
+This is one of two redesigns. **Merge this or the green ASCII version, not both**, and merge the launch fixes (#2) first. Once it reaches main, it changes the live site.
 
-## What visitors will notice
-- The GitHub buttons that led to 404 pages are gone. inkwave and Loadpro are private repos, so they now show only their live sites.
-- rinamas.com and drillcorpresources now have live links and previews.
-- Coursework and the profile repo no longer appear in the project list.
-- The About page counts real projects instead of showing "15+ shipped to production" and similar numbers.
-- The browser tab, search results and shared links show Benjamin's name, a description and an image.
-- Phones no longer scroll sideways, and images inside project READMEs load.
+## What visitors will see
+- The same glowing card, grid, lavender and "Hey, I'm Benjamin", now with his portrait drawn in real text characters. His cap breaks out of the top of the card.
+- Move the cursor over the portrait and it's written in his project names.
+- "Excavators, audiobooks, phone calls and oil rigs", with real screenshots, instead of "Building Digital Experiences".
+- One page, with `/work`, `/about` and `/contact` as real addresses.
+- A large email address with a copy button, instead of a form that only opened the visitor's mail app.
 
 ## Under the hood
-- HTML went from 359 KB to 2 KB, and first-load script from 411 KB to 143 KB gzipped.
-- Production package advisories went from 92 (1 critical, 23 high) to 3 (1 moderate, 2 low).
-- `AGENTS.md` and `workspace/` describe how changes get made: brief, build, ship, with a check after each. The four outdated design and architecture docs moved to `workspace/_archive/`.
+- If GitHub is down or rate-limited, the page uses a saved project list. Refresh it with `python3 scripts/save-projects.py`.
+- The README pop-up's text styles now load.
 
 ## Test plan
-- [x] Types, 48 tests and the production build pass
-- [x] `pnpm check:site` passes, including every project link
-- [x] Browser run at 320, 768, 1024 and 1440 px, with no console errors
-- [x] The serverless bundle returns the project list
-- [ ] Open the Vercel preview on a phone
-- [ ] Confirm the 7 projects shown are the right ones
-
-## Known limit
-If GitHub is down, live links that come from a repo's homepage field disappear until it is back, because the database cache doesn't store that field.
+- [x] Types, 53 tests and the production build pass
+- [x] Browser run at five widths, with no console errors
+- [ ] Open the preview on a real phone
+- [ ] Benjamin is happy with his portrait being public

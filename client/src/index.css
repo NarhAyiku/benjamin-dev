@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -8,27 +9,6 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  
-  /* Bauhaus Primary Colors */
-  --color-bauhaus-red: #EF4444;
-  --color-bauhaus-yellow: #FBBF24;
-  --color-bauhaus-blue: #3B82F6;
-  
-  /* Bauhaus Neutral Colors */
-  --color-bauhaus-navy: #0F172A;
-  --color-bauhaus-charcoal: #1E293B;
-  --color-bauhaus-off-white: #F8FAFC;
-  --color-bauhaus-gray: #64748B;
-  
-  /* Terminal Theme Colors */
-  --color-terminal-bg: var(--terminal-bg);
-  --color-terminal-header-bg: var(--terminal-header-bg);
-  --color-terminal-border: var(--terminal-border);
-  --color-terminal-text: var(--terminal-text);
-  --color-terminal-text-muted: var(--terminal-text-muted);
-  --color-terminal-text-dim: var(--terminal-text-dim);
-  --color-terminal-accent: var(--terminal-accent);
-  --color-terminal-accent-bright: var(--terminal-accent-bright);
   
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -71,32 +51,6 @@
  * the app toggles the `dark` class.
  */
 :root {
-  /* Legacy bauhaus tokens retained (registered in @theme) but remapped
-     to the Nadhir palette so any leftover usage stays on-brand. */
-  --bauhaus-red: #EF4444;
-  --bauhaus-yellow: #FBBF24;
-  --bauhaus-blue: #3B82F6;
-  --bauhaus-navy: hsl(240 10% 3.9%);
-  --bauhaus-charcoal: hsl(240 3.7% 15.9%);
-  --bauhaus-off-white: hsl(0 0% 98%);
-  --bauhaus-gray: hsl(240 5% 64.9%);
-
-  /* Terminal theme kept for existing .terminal-* utilities, tinted lavender */
-  --terminal-bg: hsl(240 10% 3.9%);
-  --terminal-header-bg: hsl(240 6% 10%);
-  --terminal-border: hsl(240 3.7% 15.9%);
-  --terminal-text: hsl(0 0% 98%);
-  --terminal-text-muted: hsl(240 5% 64.9%);
-  --terminal-text-dim: hsl(240 5% 45%);
-  --terminal-accent: hsl(263 77% 73%);
-  --terminal-accent-bright: hsl(263 85% 80%);
-
-  /* Nadhir.dev mesh-gradient stops (used by .mesh-gradient utility) */
-  --mesh-red: hsl(0 100% 50% / 0.3);
-  --mesh-purple: hsl(262 100% 59% / 0.38);
-  --mesh-blue: hsl(198 100% 50% / 0.62);
-  --mesh-orange: hsl(34 100% 65% / 0.37);
-
   --radius: 0.65rem;
 
   /* shadcn tokens — exact Nadhir dark values */
@@ -107,7 +61,7 @@
   --popover: hsl(240 10% 3.9%);
   --popover-foreground: hsl(0 0% 98%);
   --primary: hsl(263 77% 73%);
-  --primary-foreground: hsl(0 0% 98%);
+  --primary-foreground: hsl(263 45% 10%);
   --secondary: hsl(240 3.7% 15.9%);
   --secondary-foreground: hsl(0 0% 98%);
   --muted: hsl(240 3.7% 15.9%);
@@ -144,7 +98,7 @@
   --popover: hsl(240 10% 3.9%);
   --popover-foreground: hsl(0 0% 98%);
   --primary: hsl(263 77% 73%);
-  --primary-foreground: hsl(0 0% 98%);
+  --primary-foreground: hsl(263 45% 10%);
   --secondary: hsl(240 3.7% 15.9%);
   --secondary-foreground: hsl(0 0% 98%);
   --muted: hsl(240 3.7% 15.9%);
@@ -246,77 +200,5 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
-  }
-
-  /* Terminal UI Utilities */
-  .terminal-nav-button {
-    @apply px-3 py-2 rounded border border-terminal-border text-terminal-text hover:border-terminal-accent hover:text-terminal-accent transition-all duration-200 text-sm font-mono;
-  }
-
-  .terminal-nav-button:hover {
-    background-color: hsl(263 77% 73% / 0.1);
-  }
-
-  /* ---- Nadhir.dev signature utilities ---- */
-
-  /* Gradient headline text — fades from primary lavender into black */
-  .gradient-text {
-    background-color: hsl(var(--primary));
-    background-image: linear-gradient(180deg, hsl(263 77% 73%) 0, #000 200%);
-    background-size: 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-
-  .gradient-text-white {
-    background-image: linear-gradient(180deg, hsl(0 0% 100%) 0, hsl(0 0% 55%) 100%);
-    background-size: 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-
-  /* Subtle radial tint card backgrounds */
-  .bg-gradient-primary {
-    background-image:
-      radial-gradient(146.13% 118.42% at 50% -15.5%, hsl(263 77% 73% / 0.06) 0, hsl(263 77% 73% / 0) 99.59%),
-      linear-gradient(200deg, hsl(263 77% 73% / 0) 0, hsl(263 77% 73% / 0.04) 100%);
-  }
-
-  .bg-gradient-gray {
-    background-image:
-      radial-gradient(146.13% 118.42% at 50% -15.5%, hsl(0 0% 100% / 0.04) 0, hsl(0 0% 100% / 0) 99.59%),
-      linear-gradient(180deg, hsl(240 30% 27% / 0) 0, hsl(240 30% 15% / 0.04) 100%);
-  }
-
-  /* Mesh gradient backdrop — four blurred color blobs */
-  .mesh-gradient {
-    position: relative;
-    isolation: isolate;
-  }
-  .mesh-gradient::before {
-    content: "";
-    position: absolute;
-    inset: -20%;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(at 20% 20%, hsl(262 100% 59% / 0.38) 0, transparent 50%),
-      radial-gradient(at 80% 10%, hsl(198 100% 50% / 0.42) 0, transparent 55%),
-      radial-gradient(at 75% 80%, hsl(0 100% 50% / 0.25) 0, transparent 50%),
-      radial-gradient(at 15% 90%, hsl(34 100% 65% / 0.30) 0, transparent 55%);
-    filter: blur(80px);
-    opacity: 0.9;
-  }
-
-  /* Square grid pattern overlay (replaces /square.svg with CSS) */
-  .bg-square-pattern {
-    background-image:
-      linear-gradient(hsl(0 0% 100% / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(0 0% 100% / 0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
   }
 }
