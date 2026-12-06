@@ -2,7 +2,6 @@
 > Fastify + React voice AI platform for outbound sales campaigns, lead management, and live WebRTC calls.
 
 **Live**: [loadpro.ikieguy.online](https://loadpro.ikieguy.online)
-**Repo**: [Ikieguy-Softwaree/Loadpro](https://github.com/Ikieguy-Softwaree/Loadpro)
 
 ## Overview
 

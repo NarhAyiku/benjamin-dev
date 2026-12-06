@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const GITHUB_API_BASE = "https://api.github.com";
-const GITHUB_USERNAME = "NarhAyiku";
+export const GITHUB_USERNAME = "NarhAyiku";
 
 /**
  * Build default headers for GitHub API requests.
@@ -35,6 +35,7 @@ export interface GitHubRepo {
   stars: number;
   updatedAt: string;
   topics: string[];
+  homepage: string | null;
 }
 
 /**
@@ -64,6 +65,7 @@ export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
       stars: repo.stargazers_count,
       updatedAt: repo.updated_at,
       topics: repo.topics || [],
+      homepage: repo.homepage || null,
     }));
   } catch (error) {
     console.error("[GitHub API] Failed to fetch repositories:", error);

@@ -2,7 +2,6 @@
 > AI-powered audiobook platform with realtime voice synthesis, LLM chat, and a custom web player.
 
 **Live**: [inkwave.ikieguy.online](https://inkwave.ikieguy.online)
-**Repo**: [Ikieguy-Softwaree/inkwave](https://github.com/Ikieguy-Softwaree/inkwave)
 
 ## Overview
 
