@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   Code,
   ExternalLink,
@@ -10,40 +10,21 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
-import { trpc } from "@/lib/trpc";
-import ProjectReadmeDialog from "@/components/ProjectReadmeDialog";
+import { trpc, type RouterOutputs } from "@/lib/trpc";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
-// Minimal shape needed by the card — matches both the live GitHub response,
-// the DB-cached fallback, and server-side featured projects. `topics` is
-// string[] in the live case and a JSON-serialized string in the DB case; we
-// normalize at render time.
-interface ProjectCard {
-  id: number;
-  name: string;
-  description: string | null;
-  url: string;
-  language: string | null;
-  stars: number;
-  topics?: string | string[] | null;
-  liveUrl?: string | null;
-  featured?: boolean | null;
-}
+// The markdown renderer is large, so load it only when a README is opened.
+const ProjectReadmeDialog = lazy(
+  () => import("@/components/ProjectReadmeDialog")
+);
+
+type ProjectCard = RouterOutputs["github"]["repos"][number];
 
 interface OpenProject {
   name: string;
-  url: string;
+  url: string | null;
   liveUrl?: string | null;
-}
-
-function normalizeTopics(topics: ProjectCard["topics"]): string[] {
-  if (!topics) return [];
-  if (Array.isArray(topics)) return topics;
-  return topics
-    .split(",")
-    .map(t => t.trim())
-    .filter(Boolean);
 }
 
 /**
@@ -173,8 +154,7 @@ export default function Projects() {
           Featured <span className="gradient-text">Projects</span>
         </h2>
         <p className="text-muted-foreground text-base md:text-lg">
-          {projects.length} projects synced from GitHub — click any card to read
-          the docs.
+          {projects.length} projects — click any card to read the docs.
         </p>
       </div>
 
@@ -185,7 +165,6 @@ export default function Projects() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map(project => {
-            const topics = normalizeTopics(project.topics);
             const placeholder = getProjectPlaceholder(project.name);
             return (
               <Card
@@ -286,7 +265,7 @@ export default function Projects() {
                         {project.language}
                       </Badge>
                     )}
-                    {topics.slice(0, 3).map(topic => (
+                    {project.topics.slice(0, 3).map(topic => (
                       <Badge key={topic} variant="outline" className="text-xs">
                         {topic}
                       </Badge>
@@ -298,16 +277,19 @@ export default function Projects() {
                       <FileText className="size-3.5" />
                       README
                     </span>
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={e => e.stopPropagation()}
-                      className="flex items-center gap-1 hover:text-primary transition-colors ml-auto"
-                    >
-                      <Github className="size-3.5" />
-                      GitHub
-                    </a>
+                    <span className="ml-auto" />
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={e => e.stopPropagation()}
+                        className="flex items-center gap-1 hover:text-primary transition-colors"
+                      >
+                        <Github className="size-3.5" />
+                        GitHub
+                      </a>
+                    )}
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
@@ -328,15 +310,19 @@ export default function Projects() {
         </div>
       )}
 
-      <ProjectReadmeDialog
-        projectName={openProject?.name ?? null}
-        projectUrl={openProject?.url ?? null}
-        liveUrl={openProject?.liveUrl ?? null}
-        open={!!openProject}
-        onOpenChange={nextOpen => {
-          if (!nextOpen) setOpenProject(null);
-        }}
-      />
+      {openProject && (
+        <Suspense fallback={null}>
+          <ProjectReadmeDialog
+            projectName={openProject.name}
+            projectUrl={openProject.url}
+            liveUrl={openProject.liveUrl}
+            open
+            onOpenChange={nextOpen => {
+              if (!nextOpen) setOpenProject(null);
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -1,17 +1,14 @@
 import {
   Brain,
-  Clock,
   Code2,
-  FileCode,
-  FolderGit2,
   GraduationCap,
   Heart,
   MapPin,
   Rocket,
   Sparkles,
   Wrench,
-  Zap,
 } from "lucide-react";
+import ProjectStats from "@/components/sections/ProjectStats";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
@@ -19,13 +16,6 @@ interface QuickFact {
   icon: typeof MapPin;
   label: string;
   value: string;
-}
-
-interface Stat {
-  icon: typeof Clock;
-  value: string;
-  label: string;
-  sublabel: string;
 }
 
 interface SkillGroup {
@@ -50,33 +40,6 @@ const PASSIONS: ReadonlyArray<string> = [
   "Full-stack web development — end-to-end ownership of the whole pipeline",
   "Developer tooling & automation — making tedious things disappear",
   "Open source — shipping code other people can learn from",
-];
-
-const STATS: ReadonlyArray<Stat> = [
-  {
-    icon: Clock,
-    value: "1+",
-    label: "Years",
-    sublabel: "of work experience",
-  },
-  {
-    icon: FileCode,
-    value: "10k+",
-    label: "Lines",
-    sublabel: "of code written",
-  },
-  {
-    icon: FolderGit2,
-    value: "15+",
-    label: "Projects",
-    sublabel: "shipped to production",
-  },
-  {
-    icon: Zap,
-    value: "20+",
-    label: "Technologies",
-    sublabel: "in my daily toolkit",
-  },
 ];
 
 const SKILL_GROUPS: ReadonlyArray<SkillGroup> = [
@@ -190,44 +153,7 @@ export default function About() {
         </Card>
       </div>
 
-      {/* ─────────── BY THE NUMBERS ─────────── */}
-      <section className="space-y-6">
-        <div className="space-y-1">
-          <h3 className="text-2xl md:text-3xl font-bold tracking-tight">
-            By the <span className="gradient-text">numbers</span>
-          </h3>
-          <p className="text-muted-foreground text-sm md:text-base">
-            A snapshot of what I&apos;ve built so far.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-          {STATS.map(stat => {
-            const Icon = stat.icon;
-            return (
-              <Card
-                key={stat.label}
-                className="bg-gradient-primary border-border/60 rounded-xl p-5 space-y-3 hover:border-primary/40 transition-colors"
-              >
-                <div className="size-10 rounded-lg bg-primary/10 border border-primary/30 grid place-items-center">
-                  <Icon className="size-5 text-primary" />
-                </div>
-                <div className="space-y-0.5">
-                  <p className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-none">
-                    {stat.value}
-                  </p>
-                  <p className="text-sm font-semibold text-foreground">
-                    {stat.label}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {stat.sublabel}
-                  </p>
-                </div>
-              </Card>
-            );
-          })}
-        </div>
-      </section>
+      <ProjectStats />
 
       {/* ─────────── WHAT I'M GOOD AT ─────────── */}
       <section className="space-y-6">
