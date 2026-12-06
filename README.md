@@ -7,12 +7,11 @@ Personal developer portfolio for **Ayiku Narh** (BlAcQW) — a terminal-themed, 
 
 ## Overview
 
-A single-page portfolio built as a fullstack TypeScript app. The frontend is a Vite + React SPA with a retro terminal window aesthetic (lavender accent on a dark charcoal base). The backend is an Express + tRPC server that:
+A single-page portfolio built as a fullstack TypeScript app. The frontend is a Vite + React SPA in black and white, with a dithered portrait. The backend is an Express + tRPC server that:
 
 - Pulls all public repos from GitHub (`NarhAyiku`) on every visit
 - Merges them with a hand-curated list of **featured projects** that live under different orgs
 - Lazy-fetches each project's README from the GitHub API, falls back to a DB cache, and finally to local markdown under [`content/projects/`](content/projects)
-- Generates live screenshots for deployed projects via Microlink so every card has a real preview instead of a generic placeholder
 
 The same Express app runs three ways:
 
@@ -22,9 +21,9 @@ The same Express app runs three ways:
 
 ## Tech Stack
 
-- **Frontend**: React 18, Vite, Tailwind, shadcn/ui, Framer Motion, Lucide icons
+- **Frontend**: React 19, Vite, Tailwind, shadcn/ui, Lucide icons
 - **Backend**: Express, tRPC, Zod, Drizzle ORM (MySQL)
-- **Data**: GitHub REST API for repos + READMEs, Microlink API for live screenshots
+- **Data**: GitHub REST API for repos + READMEs
 - **Build**: esbuild (server bundle), Vite (client bundle)
 - **Deploy**: Vercel serverless (function + edge static)
 - **Language**: TypeScript end-to-end, shared types between server and client
@@ -34,8 +33,8 @@ The same Express app runs three ways:
 - **Auto-synced projects** — every page visit fetches live GitHub data with a DB fallback; no manual redeploy needed when you ship a new repo
 - **Featured projects registry** — curated projects from other orgs (e.g. Ikieguy-Softwaree) are prepended to the list with a "Featured" badge and their own live links
 - **README modal** — click any card to read the project's full README in-place, rendered from GitHub with a cached fallback
-- **Live screenshots** — Microlink generates per-project site previews on the card, so deployed projects get a real screenshot and non-deployed ones get a stable generative placeholder
-- **ASCII self-portrait** — rendered into the terminal window header via a Python/ImageMagick pipeline under [`scripts/`](scripts)
+- **Project screenshots** — stored in [`client/public/shots/`](client/public/shots) and matched to repos in `projectDetails.ts`
+- **Dithered portrait** — four greys in a dot grid, 3 KB; rebuild it with `python3 scripts/generate-portrait.py PHOTO`
 - **liveUrl overrides** — projects whose GitHub `homepage` field isn't set can still advertise a deployed site via [`server/featuredProjects.ts`](server/featuredProjects.ts)
 
 ## Quick Start
@@ -49,6 +48,9 @@ pnpm dev
 
 # typecheck
 pnpm check
+
+# after a build: metadata, page weight and every project link
+pnpm check:site
 
 # prod build (two bundles: dist/index.js for node, dist/vercel.js for serverless)
 pnpm build
@@ -79,7 +81,8 @@ server/                   Express + tRPC backend
   db.ts                   Drizzle ORM + README cache
 shared/                   Types and constants shared by client and server
 content/projects/         Local README fallbacks (one per repo name)
-scripts/                  ASCII portrait generation tooling
+scripts/                  Portrait generator, saved project list
+workspace/                How changes get made: stages, decisions, checks (start at AGENTS.md)
 ```
 
 ## Deploy Notes

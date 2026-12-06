@@ -1,0 +1,24 @@
+/* 144x192 dots, 3 pixels each. Phones show them a little smaller. */
+.portrait {
+  display: block;
+  width: 432px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Draw the dots in rows. */
+  .portrait {
+    animation: portrait-draw 1.1s steps(48) both;
+  }
+
+  @keyframes portrait-draw {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

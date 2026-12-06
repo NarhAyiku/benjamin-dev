@@ -12,20 +12,17 @@ import { trpc } from "@/lib/trpc";
 
 interface ProjectReadmeDialogProps {
   projectName: string | null;
+  /** Heading to show instead of the repo name. */
+  title?: string;
   projectUrl?: string | null;
   liveUrl?: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-const SOURCE_LABEL: Record<string, string> = {
-  github: "source: github",
-  cached: "source: cached",
-  local: "source: local",
-};
-
 export default function ProjectReadmeDialog({
   projectName,
+  title,
   projectUrl,
   liveUrl,
   open,
@@ -42,24 +39,15 @@ export default function ProjectReadmeDialog({
     }
   );
 
-  const sourceBadge = data?.source ? SOURCE_LABEL[data.source] : null;
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-card border border-border/60 text-foreground sm:max-w-3xl max-h-[85vh] overflow-hidden flex flex-col p-0">
-        <DialogHeader className="p-6 pb-4 border-b border-border/60">
+        <DialogHeader className="shrink-0 p-6 pb-4 border-b border-border/60">
           <div className="flex items-start justify-between gap-4 pr-8">
             <div className="flex-1 min-w-0">
-              <DialogTitle className="text-xl font-semibold tracking-tight break-words">
-                <span className="gradient-text">
-                  {projectName ?? "README.md"}
-                </span>
+              <DialogTitle className="text-xl font-semibold tracking-tight break-words text-primary">
+                {title ?? projectName ?? "README.md"}
               </DialogTitle>
-              {sourceBadge && (
-                <p className="text-muted-foreground text-xs mt-1 uppercase tracking-wider">
-                  {sourceBadge}
-                </p>
-              )}
             </div>
             <div className="flex items-center gap-3 flex-shrink-0">
               {liveUrl && (
