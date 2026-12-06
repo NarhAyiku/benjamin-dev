@@ -1,20 +1,21 @@
 status: open
 
-# Keep MDCS on the site, add EventSync and correct V's Bites
+# Moving portrait and project carousel
 
 **Merging this updates the live site.**
 
 ## What visitors will see
-- **MDCS:** back on the site. It disappeared when its repo went private. The code link shows only while the repo is public.
-- **EventSync:** "Event pages, registration and QR tickets for Ghana", with a picture and a link to the live site. There is no code link, because its repo is private.
-- **V's Bites:** the food app's own name instead of "V&S Bites", and the line "Food ordering app for campus deliveries".
+- A finer, cleaner portrait of Benjamin, cut out on black.
+- Move the mouse over him: his dots scatter like sand and spring back, and he leans towards the cursor. Tiny specks drift behind him, with no glow.
+- Projects in a carousel. It moves every 5 seconds and can be dragged, swiped, clicked or paused. Hovering holds it.
 
-## Also changed
-- The V's Bites write-up now lists only what the app does today.
-- Two write-ups for repos that visitors can't open are gone.
+## Under the hood
+- Visitors who turn off animations get a still portrait and a carousel that only moves when asked.
+- The animations stop when they're off screen or finished.
+- Any project with a `shot` in `projectDetails.ts` becomes a slide.
 
 ## Test plan
-- [x] Types, 61 tests and the production build pass
+- [x] Types, tests and the production build pass
 - [x] `pnpm check:site` passes, including every project link
-- [x] Browser run at six widths, with no console errors
-- [ ] Confirm the name "V's Bites"
+- [x] Browser run at five widths, with no errors and about 60 frames per second
+- [ ] Try it on a real phone

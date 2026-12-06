@@ -1,0 +1,182 @@
+/* Runs edge to edge, so the neighbours can peek in from the sides. */
+.carousel {
+  /* Short screens get a smaller picture, so the controls stay in view. */
+  --slide: clamp(420px, (100vh - 330px) * 1.6, min(74vw, 1000px));
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  cursor: grab;
+}
+
+.carousel-viewport:active {
+  cursor: grabbing;
+}
+
+.carousel-viewport ul {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.slide {
+  flex: 0 0 var(--slide);
+  min-width: 0;
+  padding-inline: clamp(6px, 1vw, 14px);
+}
+
+.slide:not(.is-current) {
+  cursor: pointer;
+}
+
+.slide-image {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.slide-image img {
+  width: 100%;
+  height: auto;
+}
+
+.slide-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-top: 20px;
+}
+
+.slide-text h3 {
+  font-size: clamp(24px, 2.8vw, 40px);
+  font-weight: 600;
+}
+
+.slide-text p {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+}
+
+.slide:not(.is-current) .slide-image {
+  opacity: 0.32;
+  transform: scale(0.88);
+}
+
+.slide:not(.is-current) .slide-text {
+  opacity: 0;
+}
+
+/* ---- Controls ---- */
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(var(--slide), 100vw - 2 * var(--gutter));
+  margin: 28px auto 0;
+}
+
+.carousel-controls > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color 150ms;
+}
+
+.carousel-controls > button:hover {
+  background: hsl(0 0% 16%);
+}
+
+.carousel-bars {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+}
+
+.carousel-bars button {
+  flex: 1;
+  padding-block: 20px;
+}
+
+.carousel-bars span {
+  display: block;
+  height: 3px;
+  background: linear-gradient(#fff, #fff) 0 0 / 0% 100% no-repeat hsl(0 0% 26%);
+  border-radius: 2px;
+}
+
+.carousel-bars button:hover span {
+  background-color: hsl(0 0% 46%);
+}
+
+.carousel-bars [aria-current="true"] span {
+  background-color: hsl(0 0% 58%);
+  background-size: 100% 100%;
+}
+
+.carousel-pause {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide-image {
+    transition:
+      opacity 600ms,
+      transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide-image img {
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide-image:hover img {
+    transform: scale(1.03);
+  }
+
+  .slide-text {
+    transition: opacity 300ms;
+  }
+
+  .is-current .slide-text {
+    animation: slide-text-in 700ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .carousel-pause {
+    display: grid !important;
+  }
+
+  .carousel-bars [aria-current="true"] span {
+    animation: carousel-fill 5s linear both;
+  }
+
+  .carousel:is(.is-paused, :has(:focus-visible)) .carousel-bars span,
+  .carousel-viewport:hover + .carousel-controls .carousel-bars span {
+    animation-play-state: paused;
+  }
+
+  @keyframes slide-text-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes carousel-fill {
+    from {
+      background-size: 0% 100%;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .carousel {
+    --slide: 84vw;
+  }
+}
