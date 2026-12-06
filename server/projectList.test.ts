@@ -72,6 +72,19 @@ describe("buildProjectList", () => {
     expect(list.filter(p => p.name === "genglobal-web")).toHaveLength(1);
   });
 
+  it("shows MDCS while its repo is private, with no dead links", () => {
+    const mdcs = buildProjectList([]).find(p => p.name.startsWith("MDCS"));
+
+    expect(mdcs).toMatchObject({ url: null, liveUrl: undefined });
+  });
+
+  it("links to a featured project's code once its repo is public", () => {
+    const url = "https://github.com/NarhAyiku/genglobal-web";
+    const list = buildProjectList([repo({ name: "genglobal-web", url })]);
+
+    expect(list.find(p => p.name === "genglobal-web")?.url).toBe(url);
+  });
+
   it("hides coursework and the profile repo, ignoring case", () => {
     const hidden = [
       "alx-zero_day",
