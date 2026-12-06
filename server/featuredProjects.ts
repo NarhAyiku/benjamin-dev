@@ -17,8 +17,8 @@ export interface FeaturedProject {
   description: string;
   /** Deployed site URL (shown as a "live" link). */
   liveUrl: string;
-  /** GitHub repo URL. */
-  githubUrl: string;
+  /** GitHub repo URL. Leave out while the repo is private: visitors get a 404. */
+  githubUrl?: string;
   /** Primary language badge text. */
   language: string;
   /** Topic tags rendered under the description (max 3 shown). */
@@ -32,7 +32,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       "AI-powered audiobook platform with realtime voice synthesis, LLM-driven chat, and a custom web player.",
     liveUrl: "https://inkwave.ikieguy.online",
-    githubUrl: "https://github.com/Ikieguy-Softwaree/inkwave",
     language: "TypeScript",
     topics: ["audiobook", "ai", "tts", "react"],
   },
@@ -42,7 +41,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       "Fastify + React voice AI platform for outbound sales campaigns, lead management, and live WebRTC calls.",
     liveUrl: "https://loadpro.ikieguy.online",
-    githubUrl: "https://github.com/Ikieguy-Softwaree/Loadpro",
     language: "TypeScript",
     topics: ["voice-ai", "fastify", "webrtc", "crm"],
   },
@@ -59,7 +57,8 @@ export function findFeaturedProject(name: string): FeaturedProject | undefined {
 
 /**
  * Manual liveUrl overrides for repos that ARE deployed somewhere public but
- * whose GitHub `homepage` field isn't set, so the sync pipeline can't see it.
+ * whose GitHub `homepage` field isn't set or is wrong. An override wins over
+ * `homepage`.
  *
  * Use this for:
  *   - Vercel/Netlify/Fly previews on external deploy platforms
@@ -83,4 +82,20 @@ export const LIVE_URL_OVERRIDES: Record<string, string> = {
 
 export function getLiveUrlOverride(name: string): string | undefined {
   return LIVE_URL_OVERRIDES[name.toLowerCase()];
+}
+
+/**
+ * Public repos that stay off the portfolio: coursework and the GitHub profile
+ * README. Lowercase names.
+ */
+const HIDDEN_REPOS: ReadonlySet<string> = new Set([
+  "alx-low_level_programming",
+  "alx-system_engineering-devops",
+  "alx-zero_day",
+  "cloud-computing",
+  "narhayiku",
+]);
+
+export function isHiddenRepo(name: string): boolean {
+  return HIDDEN_REPOS.has(name.toLowerCase());
 }

@@ -3,7 +3,12 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
-import { fetchGitHubRepos, fetchGitHubRepo, fetchGitHubReadme } from "./github";
+import {
+  fetchGitHubRepos,
+  fetchGitHubRepo,
+  fetchGitHubReadme,
+  GITHUB_USERNAME,
+} from "./github";
 import {
   syncGitHubProjects,
   getGitHubProjects,
@@ -11,43 +16,9 @@ import {
   getProjectReadme,
 } from "./db";
 import { loadLocalReadme } from "./readmeFallback";
-import {
-  FEATURED_PROJECTS,
-  findFeaturedProject,
-  getLiveUrlOverride,
-} from "./featuredProjects";
-
-/**
- * Shape of a project as rendered by the frontend card. Both the live GitHub
- * response and the featured registry conform to this; `topics` is either a
- * string[] (live) or a JSON string (DB cache) — the client normalizes.
- */
-type PublicProject = {
-  id: number;
-  name: string;
-  description: string | null;
-  url: string;
-  language: string | null;
-  stars: number;
-  updatedAt: string;
-  topics: string[] | string | null;
-  liveUrl?: string;
-  featured?: boolean;
-};
-
-// Synthetic negative IDs so React keys don't collide with real GitHub IDs.
-const featuredAsProjects: PublicProject[] = FEATURED_PROJECTS.map((p, idx) => ({
-  id: -(idx + 1),
-  name: p.name,
-  description: p.description,
-  url: p.githubUrl,
-  language: p.language,
-  stars: 0,
-  updatedAt: new Date().toISOString(),
-  topics: p.topics,
-  liveUrl: p.liveUrl,
-  featured: true,
-}));
+import { resolveReadmeLinks } from "./readmeLinks";
+import { findFeaturedProject } from "./featuredProjects";
+import { buildProjectList, type PublicProject } from "./projectList";
 
 const readmeInput = z.object({
   name: z
@@ -78,25 +49,11 @@ export const appRouter = router({
 
   github: router({
     repos: publicProcedure.query(async (): Promise<PublicProject[]> => {
-      // Apply manual liveUrl overrides on top of whatever the sync returns,
-      // so repos without a GitHub `homepage` field can still advertise a
-      // deployed site (see LIVE_URL_OVERRIDES in featuredProjects.ts).
-      const applyOverrides = (
-        repos: readonly PublicProject[]
-      ): PublicProject[] =>
-        repos.map(repo => {
-          const override = getLiveUrlOverride(repo.name);
-          return override ? { ...repo, liveUrl: override } : repo;
-        });
-
       try {
         // Try to fetch from GitHub and sync to database
         const freshRepos = await fetchGitHubRepos();
         await syncGitHubProjects(freshRepos);
-        return [
-          ...featuredAsProjects,
-          ...applyOverrides(freshRepos as unknown as PublicProject[]),
-        ];
+        return buildProjectList(freshRepos);
       } catch (error) {
         console.error(
           "[GitHub Router] Failed to fetch repos, falling back to cache:",
@@ -104,10 +61,7 @@ export const appRouter = router({
         );
         // Fall back to cached data
         const cached = await getGitHubProjects();
-        return [
-          ...featuredAsProjects,
-          ...applyOverrides(cached as unknown as PublicProject[]),
-        ];
+        return buildProjectList(cached);
       }
     }),
     repo: publicProcedure
@@ -135,7 +89,7 @@ export const appRouter = router({
         // Resolve the GitHub owner: featured projects live under a different
         // org, everything else defaults to the portfolio's primary account.
         const featured = findFeaturedProject(name);
-        const owner = featured?.owner;
+        const owner = featured?.owner ?? GITHUB_USERNAME;
 
         // 1. Try live GitHub fetch and persist on success.
         try {
@@ -149,7 +103,10 @@ export const appRouter = router({
                 cacheErr
               );
             }
-            return { content: fresh, source: "github" };
+            return {
+              content: resolveReadmeLinks(fresh, owner, name),
+              source: "github",
+            };
           }
         } catch (err) {
           console.warn(
@@ -162,7 +119,7 @@ export const appRouter = router({
         const cached = await getProjectReadme(name);
         if (cached.content) {
           return {
-            content: cached.content,
+            content: resolveReadmeLinks(cached.content, owner, name),
             source: cached.source === "local" ? "local" : "cached",
           };
         }
