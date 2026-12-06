@@ -1,5 +1,6 @@
 import {
   FEATURED_PROJECTS,
+  findFeaturedProject,
   getLiveUrlOverride,
   isHiddenRepo,
 } from "./featuredProjects";
@@ -83,12 +84,15 @@ const featured: readonly PublicProject[] = FEATURED_PROJECTS.map(
   })
 );
 
-/** Featured projects first, then every synced repo that isn't hidden. */
+/** Featured projects first, then every other synced repo that isn't hidden. */
 export function buildProjectList(
   repos: readonly SourceRepo[]
 ): PublicProject[] {
   return [
     ...featured,
-    ...repos.filter(repo => !isHiddenRepo(repo.name)).map(toPublicProject),
+    ...repos
+      .filter(repo => !isHiddenRepo(repo.name))
+      .filter(repo => !findFeaturedProject(repo.name))
+      .map(toPublicProject),
   ];
 }

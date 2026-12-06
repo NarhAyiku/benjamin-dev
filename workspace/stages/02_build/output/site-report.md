@@ -14,6 +14,7 @@ pass
 - [x] GitHub sync returned projects (6 synced)
 - [x] inkwave: https://inkwave.ikieguy.online (200)
 - [x] Loadpro: https://loadpro.ikieguy.online (200)
+- [x] genglobal-web: https://genglobalghana.com (200)
 - [x] MDCS---Manuscript-Digitization-and-Comparison-System: https://github.com/NarhAyiku/MDCS---Manuscript-Digitization-and-Comparison-System (200)
 - [x] rinamas: https://github.com/NarhAyiku/rinamas (200)
 - [x] rinamas: https://rinamas.com (200)

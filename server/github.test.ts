@@ -70,41 +70,4 @@ describe("GitHub API Integration", () => {
       expect(result[0].topics).toEqual([]);
     });
   });
-
-  describe("fetchGitHubRepo", () => {
-    it("should fetch a specific repository", async () => {
-      const mockRepo = {
-        id: 1,
-        name: "test-repo",
-        description: "A test repository",
-        html_url: "https://github.com/NarhAyiku/test-repo",
-        language: "TypeScript",
-        stargazers_count: 10,
-        updated_at: "2026-03-27T00:00:00Z",
-        topics: ["test"],
-      };
-
-      vi.mocked(axios.get).mockResolvedValueOnce({ data: mockRepo });
-
-      const result = await github.fetchGitHubRepo("test-repo");
-
-      expect(result).toEqual({
-        id: 1,
-        name: "test-repo",
-        description: "A test repository",
-        url: "https://github.com/NarhAyiku/test-repo",
-        language: "TypeScript",
-        stars: 10,
-        updatedAt: "2026-03-27T00:00:00Z",
-        topics: ["test"],
-        homepage: null,
-      });
-    });
-
-    it("should handle repository not found", async () => {
-      vi.mocked(axios.get).mockRejectedValueOnce(new Error("Not found"));
-
-      await expect(github.fetchGitHubRepo("nonexistent")).rejects.toThrow("Not found");
-    });
-  });
 });

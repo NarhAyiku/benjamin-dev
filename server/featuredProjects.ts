@@ -44,6 +44,15 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     language: "TypeScript",
     topics: ["voice-ai", "fastify", "webrtc", "crm"],
   },
+  {
+    name: "genglobal-web",
+    owner: "NarhAyiku",
+    description:
+      "Website for a procurement and construction company in Ghana, with a quote request form.",
+    liveUrl: "https://genglobalghana.com",
+    language: "TypeScript",
+    topics: ["nextjs", "react", "tailwind"],
+  },
 ];
 
 /**
