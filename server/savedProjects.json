@@ -1,25 +1,5 @@
 [
   {
-    "id": 1313622718,
-    "name": "MDCS---Manuscript-Digitization-and-Comparison-System",
-    "description": "Revive handwritten manuscripts page by page against a published edition — local-first Streamlit workspace with AI page reading, book reconstruction, and an E-Book Studio.",
-    "url": "https://github.com/NarhAyiku/MDCS---Manuscript-Digitization-and-Comparison-System",
-    "language": "Python",
-    "stars": 0,
-    "updatedAt": "2026-12-06T19:33:28Z",
-    "topics": [
-      "digital-humanities",
-      "document-processing",
-      "manuscript",
-      "ocr",
-      "python",
-      "streamlit",
-      "twi",
-      "vision-language-model"
-    ],
-    "homepage": null
-  },
-  {
     "id": 1434901454,
     "name": "rinamas",
     "description": "Heavy-machine hire, haulage and operators across Ghana. Website and dispatch desk for RINAMAS Equipment & Trading Enterprise, Accra.",
