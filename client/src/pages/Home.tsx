@@ -23,7 +23,7 @@ export default function Home() {
     <div className="home">
       <SiteNav />
       <main>
-        <Hero projectTitles={projects.map(project => project.title)} />
+        <Hero />
         <Work projects={projects} isLoading={isLoading} />
         <About />
         <Contact />

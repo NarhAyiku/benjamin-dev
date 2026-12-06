@@ -1,117 +1,79 @@
 #!/usr/bin/env python3
-"""Turn a photo into the ASCII portrait on the home page.
+"""Turn a studio photo into the dithered portrait in the hero card.
 
-    python3 scripts/generate-portrait.py PHOTO MARTIAN_MONO_TTF
+    python3 scripts/generate-portrait.py PHOTO
 
-Writes two files that the Portrait component lines up cell for cell:
-  client/src/components/home/portrait.txt   the characters
-  client/public/portrait-colors.png         one pixel of colour per character
+Writes client/public/portrait.png: one pixel per dot, four lavender tones, with
+an ordered (Bayer) dot grid blending between them. The left side dissolves into
+the card. The look follows the Select26 speaker portraits:
+https://onepagelove.com/section/speakers/select26
 
-Each character is picked by shape, not just brightness: the one whose ink sits
-where the light falls in that cell, so edges like the glasses stay crisp. The
-idea comes from https://alexharri.com/blog/ascii-rendering.
-
-OUTLINE keeps only Benjamin: everything outside it, including other people, is
-dropped. Redraw OUTLINE and CROP for a different photo.
-Needs Pillow, numpy and opencv-python. The font is at
-https://github.com/google/fonts/tree/main/ofl/martianmono.
+Expects a plain white background. Change CROP for a different photo.
+Needs Pillow, numpy and opencv-python.
 """
 import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
-ROOT = Path(__file__).resolve().parent.parent
-TEXT = ROOT / "client/src/components/home/portrait.txt"
-COLORS = ROOT / "client/public/portrait-colors.png"
-
-COLUMNS = 140
-LINE_HEIGHT = 0.8  # em
-CELL_ASPECT = 0.6 / LINE_HEIGHT  # Martian Mono characters are 0.6em wide
-CHARACTERS = "".join(map(chr, range(33, 127)))
-SHAPE = (4, 6)  # points compared inside each cell, across and down
-CONTRAST = 1.7  # above 1 exaggerates light and dark inside a cell
-LEAST_INK = 0.45  # keeps dark areas filled with characters
-CROP = (0, 196, 572, 800)
-OUTLINE = [
-    (345, 207), (410, 220), (455, 255), (480, 295), (530, 330), (563, 375),
-    (555, 396), (494, 390), (497, 412), (495, 460), (490, 478), (476, 535),
-    (446, 588), (412, 628), (372, 644), (368, 690), (430, 745), (468, 850),
-    (500, 960), (512, 1024), (0, 1024), (0, 745), (70, 690), (150, 640),
-    (185, 570), (215, 560), (222, 485), (195, 462), (186, 405), (200, 392),
-    (199, 330), (225, 272), (275, 230),
-]
+OUTPUT = Path(__file__).resolve().parent.parent / "client/public/portrait.png"
+SIZE = (150, 144)  # dots; home.css shows each one as a whole number of pixels
+CROP = (73, 330, 1115, 1330)
+TONES = [(20, 8, 48), (98, 48, 196), (170, 120, 255), (240, 226, 255)]
+WHITE_TOLERANCE = 22
+FACE_BOTTOM = 0.68  # share of the height
+LEAST_BACKDROP = 0.34  # keeps black specks out of the background
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
 
 
-def prepare(photo):
-    """Sharpen and add a little colour without lightening the skin tone."""
-    lab = cv2.cvtColor(np.asarray(photo), cv2.COLOR_RGB2LAB).astype(float)
-    lab[..., 1:] = (lab[..., 1:] - 128) * 1.15 + 128
-    rgb = cv2.cvtColor(lab.clip(0, 255).astype("uint8"), cv2.COLOR_LAB2RGB)
-    soft = cv2.GaussianBlur(rgb, (0, 0), 5)
-    return Image.fromarray(cv2.addWeighted(rgb, 1.7, soft, -0.7, 0))
+def person_mask(photo):
+    """Flood the white background in from the top edge; the rest is the person."""
+    pixels = np.asarray(photo).copy()
+    height, width = pixels.shape[:2]
+    filled = np.zeros((height + 2, width + 2), "uint8")
+    flags = 4 | 255 << 8 | cv2.FLOODFILL_MASK_ONLY | cv2.FLOODFILL_FIXED_RANGE
+    tolerance = (WHITE_TOLERANCE,) * 3
+    for x in (2, width // 2, width - 3):
+        cv2.floodFill(pixels, filled, (x, 2), 0, tolerance, tolerance, flags)
+    return Image.fromarray(255 - filled[1:-1, 1:-1]).filter(ImageFilter.MinFilter(5))
 
 
-def glyph_shapes(font_path):
-    """Measure where each character's ink sits, as one row of SHAPE values."""
-    size = 100
-    font = ImageFont.truetype(font_path, size)
-    font.set_variation_by_axes([800, 75])  # weight, width
-    cell = (round(size * 0.6), round(size * LINE_HEIGHT))
-    top, bottom = font.getbbox("H", anchor="ls")[1::2]
-    baseline = cell[1] / 2 - (top + bottom) / 2
-    rows = []
-    for character in CHARACTERS:
-        image = Image.new("L", cell)
-        ImageDraw.Draw(image).text((0, baseline), character, 255, font, anchor="ls")
-        rows.append(np.asarray(image.resize(SHAPE, Image.BOX), float).ravel() / 255)
-    shapes = np.array(rows)
-    return shapes / shapes.max()
+def tone_map(photo):
+    """Even out the light a little. Skin stays in the darker half of the range."""
+    gray = cv2.createCLAHE(1.8, (4, 4)).apply(np.asarray(ImageOps.grayscale(photo)))
+    soft = cv2.GaussianBlur(gray, (0, 0), 9)
+    sharp = cv2.addWeighted(gray, 1.6, soft, -0.6, 0)
+    return cv2.resize(sharp, SIZE, interpolation=cv2.INTER_AREA) / 255
 
 
-def pick_characters(light, shapes):
-    """For each cell, find the character whose shape best matches the light."""
-    across, down = SHAPE
-    rows, columns = light.height // down, light.width // across
-    cells = np.asarray(light, float).reshape(rows, down, columns, across) / 255
-    cells = cells.transpose(0, 2, 1, 3).reshape(rows * columns, -1)
-    peak = cells.max(axis=1, keepdims=True) + 1e-6
-    ink = LEAST_INK + (1 - LEAST_INK) * peak**0.7
-    wanted = (cells / peak) ** CONTRAST * ink
-    distance = ((wanted[:, None, :] - shapes[None]) ** 2).sum(axis=2)
-    return np.array(list(CHARACTERS))[distance.argmin(axis=1)].reshape(rows, columns)
+def main(photo_path):
+    photo = Image.open(photo_path).convert("RGB").crop(CROP)
+    person = np.asarray(person_mask(photo).resize(SIZE, Image.BOX)) > 127
+    columns, rows = SIZE
+    x = np.linspace(0, 1, columns)[None, :]
+    y = np.linspace(0, 1, rows)[:, None]
 
+    # Lighter behind the head, so dark hair keeps its outline.
+    backdrop = np.clip(0.62 - 0.75 * np.hypot(x - 0.58, (y - 0.3) * 0.8), LEAST_BACKDROP, 1)
+    figure = tone_map(photo) * 0.95
+    # Shiny spots on the forehead and nose would turn into white blotches.
+    figure = np.where(y < FACE_BOTTOM, np.minimum(figure, 0.66), figure)
+    light = np.where(person, figure, backdrop)
 
-def main(photo_path, font_path):
-    photo = Image.open(photo_path).convert("RGB")
-    mask = Image.new("L", photo.size, 0)
-    ImageDraw.Draw(mask).polygon(OUTLINE, fill=255)
-    mask = mask.filter(ImageFilter.MinFilter(9))
+    grid = (np.tile(BAYER, (rows // 4 + 1, columns // 4 + 1))[:rows, :columns] + 0.5) / 16
+    level = np.clip(np.floor(light * (len(TONES) - 1) + grid), 0, len(TONES) - 1)
+    fade = np.where(person, x / 0.2, (x - 0.04) / 0.42)
 
-    left, top, right, bottom = CROP
-    rows = round(COLUMNS * (bottom - top) / (right - left) * CELL_ASPECT)
-    grid = (COLUMNS, rows)
-    ready = prepare(photo).crop(CROP)
-    color = ready.resize(grid, Image.BOX)
-    inside = mask.crop(CROP).resize(grid, Image.BOX)
-
-    detail = (COLUMNS * SHAPE[0], rows * SHAPE[1])
-    light = ImageOps.autocontrast(ImageOps.grayscale(ready), cutoff=1)
-    picked = pick_characters(light.resize(detail, Image.LANCZOS), glyph_shapes(font_path))
-    picked[np.asarray(inside) < 128] = " "
-    TEXT.write_text("\n".join("".join(line) for line in picked) + "\n")
-
-    # Gaps inside each character show the dark page, so brighten to compensate.
-    lit = color.point(lambda value: min(255, int(255 * (value / 255) ** 0.85 * 1.12 + 14)))
-    blank = Image.new("RGB", grid)
-    solid = inside.point(lambda value: 255 if value >= 128 else 0)
-    Image.composite(lit, blank, solid).quantize(96).save(COLORS, optimize=True)
-    print(f"{COLUMNS} x {rows}, colours {COLORS.stat().st_size / 1024:.1f} KB")
+    image = np.zeros((rows, columns, 4), "uint8")
+    image[..., :3] = np.array(TONES)[level.astype(int)]
+    image[..., 3] = np.where(fade > grid, 255, 0)
+    Image.fromarray(image).save(OUTPUT, optimize=True)
+    print(f"{columns} x {rows} dots, {OUTPUT.stat().st_size / 1024:.1f} KB")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 2:
         sys.exit(__doc__)
-    main(*sys.argv[1:])
+    main(sys.argv[1])
