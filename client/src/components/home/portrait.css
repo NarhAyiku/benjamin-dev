@@ -1,11 +1,8 @@
-/*
- * The picture is 150x144 dots. Set --dot to a whole number of pixels where
- * there's room, so every dot is the same size.
- */
+/* 144x192 dots, 3 pixels each. Phones show them a little smaller. */
 .portrait {
   display: block;
-  width: calc(150 * var(--dot));
-  max-width: none;
+  width: 432px;
+  max-width: 100%;
   height: auto;
   image-rendering: pixelated;
 }
@@ -13,7 +10,7 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Draw the dots in rows. */
   .portrait {
-    animation: portrait-draw 1.1s steps(36) both;
+    animation: portrait-draw 1.1s steps(48) both;
   }
 
   @keyframes portrait-draw {

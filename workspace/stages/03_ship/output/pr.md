@@ -1,12 +1,12 @@
 status: open
 
-# Bright lavender site with a dithered portrait
+# Black and white site with a dithered portrait
 
 **Merging this updates the live site.** It includes the launch fixes from #2, so this is the only pull request to merge. It replaces #3 and #4.
 
 ## What visitors will see
-- Benjamin's portrait in lavender dots, in the style of the Select26 speakers, dissolving into the hero card.
-- The site's purple, blue, orange and red glow, brighter than before.
+- Benjamin's portrait in black and white dots, in the style of the Select26 speakers.
+- A black and white site. Only the project screenshots have colour.
 - Four projects in a clean grid with full-colour screenshots, then the rest as a list.
 - One page, with `/work`, `/about` and `/contact` as real addresses.
 - A large email address with a copy button.

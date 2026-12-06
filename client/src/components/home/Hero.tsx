@@ -12,7 +12,7 @@ import { scrollToSection } from "./scrollToSection";
 
 export default function Hero() {
   return (
-    <section className="hero mesh" aria-label="Introduction">
+    <section className="hero" aria-label="Introduction">
       <div className="hero-text">
         <h1>
           Hey, I&apos;m Benjamin.

@@ -4,7 +4,7 @@ import { EMAIL, GITHUB_URL, LINKEDIN_URL, PHONE } from "./owner";
 
 export default function Contact() {
   return (
-    <section id="contact" className="mesh" aria-labelledby="contact-title">
+    <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" tabIndex={-1}>
         Have a project in mind?
       </h2>
