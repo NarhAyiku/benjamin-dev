@@ -1,29 +1,33 @@
-# MDCS Manuscript Digitization
-> Turns photos of old Ghanaian books into text you can edit.
+<div align="center">
 
-## Overview
+<img src="/projects/mdcs/badge.webp" alt="Manuscript Digitization & Comparison System logo" width="96">
 
-MDCS stands for Manuscript Digitization and Comparison System. You photograph the pages of a manuscript or a printed book, and an AI vision model reads them. You check the text beside each photo, then download the result.
+# Manuscript Digitization & Comparison System
 
-It has two parts:
+**Turn photographs of old pages into text you can trust.**
 
-- **Manuscript Workspace:** read handwritten pages, correct them, and compare them with a published edition.
-- **E-Book Studio:** photograph a printed book and get back a formatted Word or PDF copy.
+<br>
 
-## Key Features
+<img src="/shots/mdcs.webp" alt="MDCS home page with a page from an 1875 Twi grammar" width="100%">
 
-- **Ghanaian languages:** Asante Twi, Fante, Ewe, Ga, Dagbani, Nzema and more. Letters such as Ɔ, Ɛ and Ŋ are kept, not turned into English ones.
-- **You have the last word:** suggested repairs for torn or missing text stay out of the final copy until you accept them.
-- **No guesses saved:** if a reading fails, the page is left unread.
-- **Page order check:** finds pages that are out of order and loose sheets that belong elsewhere in the book.
+</div>
 
-## Tech Stack
+## Preserve a manuscript
 
-- **App:** Python and Streamlit
-- **Page reading:** OpenAI, with Claude and Gemini as backups
-- **Images and documents:** OpenCV, Pillow, python-docx and ReportLab
-- **Sign-in and cloud reading:** Supabase, Postgres, S3-compatible storage and Modal
+<img src="/projects/mdcs/manuscripts.webp" alt="Manuscript Workspace: preserve and compare a manuscript" width="100%">
 
-## Status
+Many Ghanaian manuscripts exist only on fragile paper. MDCS reads each page with AI. You check the text beside the photo, then compare it with the published edition.
 
-The hosted version is offline for now.
+## Rebuild a printed book
+
+<img src="/projects/mdcs/books.webp" alt="E-Book Studio: turn a printed book into an e-book" width="100%">
+
+Photograph a book from front to back and get a Word or PDF copy, with its pages in order.
+
+## It speaks the language
+
+<img src="/projects/mdcs/phones.webp" alt="MDCS on a phone" width="100%">
+
+MDCS works with Twi, Fante, Ewe, Ga, Dagbani and more, and keeps letters such as Ɔ, Ɛ and Ŋ.
+
+**Built with** Python, Streamlit and AI vision models.

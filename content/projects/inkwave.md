@@ -1,39 +1,29 @@
-# inkwave
-> AI-powered audiobook platform with realtime voice synthesis, LLM chat, and a custom web player.
+<div align="center">
 
-**Live**: [inkwave.ikieguy.online](https://inkwave.ikieguy.online)
+<img src="/projects/bookwave/badge.webp" alt="Bookwave logo" width="96">
 
-## Overview
+# Bookwave
 
-InkWave turns written text into an audiobook experience: upload or paste a book, have it narrated by high-quality AI voices, and listen through a bespoke web player that remembers your place across devices. Readers can also *chat with the book* — asking questions about characters, plot, or context — powered by an LLM backend.
+**Audiobooks you can talk to.**
 
-Built end-to-end on a single TypeScript stack, with a real TTS pipeline (no sine-wave demos) and a player UI tuned for long-form listening.
+[**Open Bookwave**](https://inkwave.ikieguy.online) &nbsp;·&nbsp; [Sign up free](https://inkwave.ikieguy.online/signup)
 
-## Tech Stack
+<br>
 
-- **Frontend**: React + Vite, custom audiobook player, responsive UI
-- **Backend**: Node/TypeScript API server
-- **LLM**: Gemini / OpenAI (used for chat with the book)
-- **TTS**: Real-voice synthesis providers (ElevenLabs / Cartesia class)
-- **Audio**: WebSocket streaming with resumable playback state
-- **Auth**: JWT-based sessions
-- **Deploy**: [inkwave.ikieguy.online](https://inkwave.ikieguy.online)
+<img src="/shots/inkwave.webp" alt="Bookwave sign-in page: Listening is the oldest reading" width="100%">
 
-## Key Features
+</div>
 
-- **Long-form TTS narration** with natural voices and chapter-level controls
-- **Custom audiobook player**: play/pause, seek, speed, sleep timer, per-book position sync
-- **Chat with the book**: ask plot, character, or thematic questions via an LLM over the full text
-- **Library**: upload, organize, and revisit books across sessions
-- **Resumable playback**: close the tab and pick up where you left off
-- **Mobile-friendly** player page, kept intentionally minimal
+## Press play, then ask
 
-## Status
+<img src="/projects/bookwave/steps.webp" alt="Pick a book, choose a voice, listen anywhere, ask the book questions" width="100%">
 
-**Live in production.** Actively maintained — new features land directly on `inkwave.ikieguy.online` after each iteration.
+Bookwave reads books aloud with AI voices. When something isn't clear, ask the book and it answers.
 
-## Architecture Notes
+## Made for real listening
 
-- LLM providers are used for all user conversations (not just narration)
-- Player page design is intentionally stable — no surface-level restyling planned
-- Auto-deploys to `inkwave.ikieguy.online` after every change
+- **Pick up where you left off.** Your place is saved.
+- **Ask about the story.** Chat about the characters, the plot or an idea you missed.
+- **Build your library.** Browse books, or upload your own as an author.
+
+**Built with** React, TypeScript and Python.

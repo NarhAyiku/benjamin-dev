@@ -2,7 +2,6 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildProjectList } from "../../../../server/projectList";
-import { loadLocalReadme } from "../../../../server/readmeFallback";
 import savedProjects from "../../../../server/savedProjects.json";
 import { withDetails } from "./projectDetails";
 
@@ -27,11 +26,5 @@ describe("withDetails", () => {
       title: "MDCS Manuscript Digitization",
       shot: "/shots/mdcs.webp",
     });
-  });
-
-  it("has a write-up for MDCS", async () => {
-    expect(await loadLocalReadme(MDCS)).toMatch(
-      /^# MDCS Manuscript Digitization\n/
-    );
   });
 });

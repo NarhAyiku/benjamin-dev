@@ -1,29 +1,25 @@
-# V's Bites
-> Food ordering app for campus deliveries.
+<div align="center">
 
-## Overview
+<img src="/projects/vs-bites/badge.webp" alt="VS Bites logo" width="96">
 
-V's Bites is a Flutter app for ordering food on campus. Customers sign in with their phone number, pick a dish, choose add-ons, and pay with cash or card.
+# VS Bites
 
-## Key Features
+**Campus food, a few taps away.**
 
-- Local and continental dishes, salads, sides and drinks, priced in cedis
-- Add-ons for each dish
-- Cart with a running total
-- Cash, or card through Stripe in test mode
-- Order history
+<br>
 
-## Tech Stack
+<img src="/projects/vs-bites/steps.webp" alt="Pick a dish, choose add-ons, pay cash or card, see your orders" width="100%">
 
-- **App:** Flutter and Dart, with Provider
-- **Payments:** Stripe
-- **Firebase:** Auth and Cloud Firestore
-- **Backend:** a separate API for sign-in codes, orders and payments
+</div>
 
-## Status
+## From craving to checkout
 
-A working prototype. It needs its own backend to run, and card payments are in test mode.
+VS Bites is a phone app for ordering food on campus. Sign in with your phone number, pick a dish, add the extras you like, and see the total in cedis before you pay.
 
-## Links
+## On the menu
 
-- GitHub: https://github.com/NarhAyiku/V-S-Bites-foodappp
+Local favourites, continental dishes, salads, sides and drinks.
+
+This is a prototype, so it isn't taking real orders yet.
+
+**Built with** Flutter, Firebase and Stripe.

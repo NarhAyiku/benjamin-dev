@@ -1,13 +1,14 @@
 pass
 
-# Moving portrait and project carousel
+# Visitor pages for every project
 
 done-or-ask: `done` (reserved: no, scripts: yes, evidence: yes)
 
-1. **Portrait:** 300 x 288 dots in four greys. Compared side by side with the photo.
-2. **Movement:** dots spring back in about half a second, at about 60 frames per second. Covered by `portraitDots.test.ts` and `dust.test.ts`.
-3. **Steady light:** the area beside him stayed between 8.10 and 8.14 out of 255 for 6 seconds.
-4. **Carousel:** all seven projects show. Autoplay, drag, arrows, clicking a neighbour, hover and pause work.
-5. **Layout:** no sideways scrolling or errors at 320, 390, 768, 1024 and 1440 px. Everything stays still with reduced motion.
+1. **Pages:** all ten windows open at 390 and 1440 px, and every picture loads. `writeUps.test.ts` checks the shared opening.
+2. **Order:** `publicReadme.test.ts` checks that GitHub isn't asked when a write-up exists.
+3. **No developer talk:** `writeUps.test.ts`.
+4. **Phones:** titles stay on one line at 390 px, and links are underlined.
+5. **Names:** taken from the Bookwave sign-in page and the VS Bites logo.
+6. **Errors:** with a file missing, visitors see "This page needs a refresh." and the button works.
 
 Sizes and links are in [site-report.md](site-report.md).

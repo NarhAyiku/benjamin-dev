@@ -1,6 +1,6 @@
 # benjamin-dev
 
-Personal developer portfolio for **Ayiku Narh** (BlAcQW) — a terminal-themed, dark-mode site that auto-syncs projects from GitHub and renders each README on demand.
+Portfolio of **Benjamin Narh**, AI and software engineer in Accra, Ghana.
 
 **Live**: [benjamin-dev-pink.vercel.app](https://benjamin-dev-pink.vercel.app)
 **Repo**: [NarhAyiku/benjamin-dev](https://github.com/NarhAyiku/benjamin-dev)
@@ -11,7 +11,7 @@ A single-page portfolio built as a fullstack TypeScript app. The frontend is a V
 
 - Pulls all public repos from GitHub (`NarhAyiku`) on every visit
 - Merges them with a hand-curated list of **featured projects** that live under different orgs
-- Lazy-fetches each project's README from the GitHub API, falls back to a DB cache, and finally to local markdown under [`content/projects/`](content/projects)
+- Shows each project's write-up from [`content/projects/`](content/projects), or its public GitHub README if it has none
 
 The same Express app runs three ways:
 
@@ -32,7 +32,7 @@ The same Express app runs three ways:
 
 - **Auto-synced projects** — every page visit fetches live GitHub data with a DB fallback; no manual redeploy needed when you ship a new repo
 - **Featured projects registry** — curated projects from other orgs (e.g. Ikieguy-Softwaree) are prepended to the list with a "Featured" badge and their own live links
-- **README modal** — click any card to read the project's full README in-place, rendered from GitHub with a cached fallback
+- **Project pages** — "Read more" opens a write-up made for visitors. Refresh its pictures with `python3 scripts/capture-projects.py`
 - **Project screenshots** — stored in [`client/public/shots/`](client/public/shots) and matched to repos in `projectDetails.ts`
 - **Dithered portrait** — four greys in fine dots that scatter under the cursor; rebuild it with `python3 scripts/generate-portrait.py PHOTO`
 - **Project carousel** — drag, swipe, arrows or autoplay; any project with a `shot` in `projectDetails.ts` becomes a slide
@@ -81,7 +81,7 @@ server/                   Express + tRPC backend
   routers.ts              tRPC app router
   db.ts                   Drizzle ORM + README cache
 shared/                   Types and constants shared by client and server
-content/projects/         Local README fallbacks (one per repo name)
+content/projects/         Write-ups for visitors (one per repo name)
 scripts/                  Portrait generator, saved project list
 workspace/                How changes get made: stages, decisions, checks (start at AGENTS.md)
 ```

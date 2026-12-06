@@ -1,26 +1,33 @@
+<div align="center">
+
+<img src="/projects/genglobal/badge.webp" alt="GENGLOBAL Ghana Limited logo" width="96">
+
 # GENGLOBAL Ghana Limited
-> One-stop partner for procurement, construction and general services.
 
-**Live**: [genglobalghana.com](https://genglobalghana.com)
+**Your one-stop partner for procurement, construction and general services.**
 
-## Overview
+[**genglobalghana.com**](https://genglobalghana.com) &nbsp;·&nbsp; [Services](https://genglobalghana.com/services) &nbsp;·&nbsp; [Request a quote](https://genglobalghana.com/contact?type=rfq)
 
-GENGLOBAL gives organisations in Ghana one point of contact for procurement, construction, logistics, facilities and project management. I built its website. It explains each service, shows the industries the company supports, and lets visitors ask for a quote.
+<br>
 
-## Key Features
+<img src="/shots/genglobal.webp" alt="GENGLOBAL home page with a building site at sunset" width="100%">
 
-- **Six services and six industries**, linked so visitors can see which services fit their sector
-- **Quote request form** that checks answers in the browser and again on the server
-- **Spam protection** with a hidden trap field and rate limits
-- **Cookie choice:** optional analytics stay off unless the visitor accepts them
+</div>
 
-## Tech Stack
+## Built to supply, ready to deliver
 
-- Next.js, React and TypeScript
-- Tailwind CSS
-- Zod for form checks
-- Vercel
+<img src="/projects/genglobal/services.webp" alt="Procurement and construction, the two lead services" width="100%">
 
-## Status
+GENGLOBAL gives organisations in Ghana one point of contact, from sourcing materials to finishing the job. Procurement and construction lead, backed by logistics, facilities, project management and business support.
 
-Live. The code is private.
+## Six sectors, one way of working
+
+<img src="/projects/genglobal/industries.webp" alt="Six sectors, with the services each one uses most" width="100%">
+
+A mine and a hotel need different things. Pick your sector and see which services fit.
+
+## Ask for a quote from your phone
+
+<img src="/projects/genglobal/phones.webp" alt="The home page, services and quote form on a phone" width="100%">
+
+**Built with** Next.js, React and Tailwind CSS.
