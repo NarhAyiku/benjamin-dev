@@ -10,14 +10,9 @@ import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "./owner";
 import Portrait from "./Portrait";
 import { scrollToSection } from "./scrollToSection";
 
-interface HeroProps {
-  projectTitles: readonly string[];
-}
-
-export default function Hero({ projectTitles }: HeroProps) {
+export default function Hero() {
   return (
-    <section className="hero" aria-label="Introduction">
-      <div className="hero-card mesh" aria-hidden="true" />
+    <section className="hero mesh" aria-label="Introduction">
       <div className="hero-text">
         <h1>
           Hey, I&apos;m Benjamin.
@@ -68,7 +63,7 @@ export default function Hero({ projectTitles }: HeroProps) {
           </div>
         </div>
       </div>
-      <Portrait words={projectTitles} />
+      <Portrait />
     </section>
   );
 }

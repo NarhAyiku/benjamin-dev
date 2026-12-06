@@ -1,107 +1,27 @@
 /*
- * Set --portrait-width on a parent; --portrait-tint (extra gradients over the
- * colours), --portrait-fade and --portrait-words are optional. The text is laid out at exactly 840x888 px
- * (140 x 111 characters, 10px type, 8px lines) and scaled as a whole: smaller
- * type would round each line to whole pixels and leave gaps between rows.
+ * The picture is 150x144 dots. Set --dot to a whole number of pixels where
+ * there's room, so every dot is the same size.
  */
 .portrait {
-  --ratio: tan(atan2(var(--portrait-width), 840px));
-  --lens: 90px;
-  position: relative;
-  width: var(--portrait-width);
-  aspect-ratio: 840 / 888;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 var(--portrait-fade, 14%)
-  );
-}
-
-.portrait pre {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 840px;
-  height: 888px;
-  margin: 0;
-  font:
-    800 10px / 8px "Martian Mono",
-    ui-monospace,
-    monospace;
-  font-stretch: 75%;
-  letter-spacing: 0;
-  white-space: pre;
-  text-rendering: geometricPrecision;
-  transform: scale(var(--ratio));
-  transform-origin: 0 0;
-}
-
-.portrait-face {
-  color: transparent;
-  background:
-    var(--portrait-tint, linear-gradient(transparent, transparent)),
-    url("/portrait-colors.png") 0 0 / 100% 100% no-repeat;
-  background-clip: text;
-  -webkit-background-clip: text;
+  display: block;
+  width: calc(150 * var(--dot));
+  max-width: none;
+  height: auto;
   image-rendering: pixelated;
 }
 
-/* A round window onto the same shape, written in project names. */
-.portrait-words {
-  color: var(--portrait-words, var(--primary));
-  opacity: 0;
-  mask-image: radial-gradient(
-    circle at var(--x, 50%) var(--y, 50%),
-    #000 calc(var(--lens) * 0.6),
-    transparent var(--lens)
-  );
-  transition: opacity 250ms;
-}
-
-@media (hover: hover) {
-  .portrait:hover .portrait-face {
-    mask-image: radial-gradient(
-      circle at var(--x, 50%) var(--y, 50%),
-      transparent calc(var(--lens) * 0.6),
-      #000 var(--lens)
-    );
-  }
-
-  .portrait:hover .portrait-words {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* Print the characters line by line, then let the photo's colours come in. */
-  .portrait-face {
-    animation:
-      portrait-print 1.3s steps(56) both,
-      portrait-color 1.2s 1.1s ease-out backwards;
+  /* Draw the dots in rows. */
+  .portrait {
+    animation: portrait-draw 1.1s steps(36) both;
   }
 
-  @keyframes portrait-print {
+  @keyframes portrait-draw {
     from {
       clip-path: inset(0 0 100% 0);
     }
     to {
       clip-path: inset(0);
     }
-  }
-
-  @keyframes portrait-color {
-    from {
-      color: var(--portrait-words, var(--primary));
-    }
-    to {
-      color: transparent;
-    }
-  }
-}
-
-@media (forced-colors: active) {
-  .portrait-face {
-    color: CanvasText;
-    background: none;
   }
 }

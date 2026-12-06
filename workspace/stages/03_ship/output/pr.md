@@ -1,22 +1,23 @@
 status: open
 
-# Elevated black and lavender design
+# Bright lavender site with a dithered portrait
 
-This is one of two redesigns. **Merge this or the green ASCII version, not both**, and merge the launch fixes (#2) first. Once it reaches main, it changes the live site.
+**Merging this updates the live site.** It includes the launch fixes from #2, so this is the only pull request to merge. It replaces #3 and #4.
 
 ## What visitors will see
-- The same glowing card, grid, lavender and "Hey, I'm Benjamin", now with his portrait drawn in real text characters. His cap breaks out of the top of the card.
-- Move the cursor over the portrait and it's written in his project names.
-- "Excavators, audiobooks, phone calls and oil rigs", with real screenshots, instead of "Building Digital Experiences".
+- Benjamin's portrait in lavender dots, in the style of the Select26 speakers, dissolving into the hero card.
+- The site's purple, blue, orange and red glow, brighter than before.
+- Four projects in a clean grid with full-colour screenshots, then the rest as a list.
 - One page, with `/work`, `/about` and `/contact` as real addresses.
-- A large email address with a copy button, instead of a form that only opened the visitor's mail app.
+- A large email address with a copy button.
+- Everything from #2: working links, real page title and share image, a lighter page and patched packages.
 
 ## Under the hood
 - If GitHub is down or rate-limited, the page uses a saved project list. Refresh it with `python3 scripts/save-projects.py`.
-- The README pop-up's text styles now load.
+- `pic.jpeg` is removed because it showed other people. It is still in the repo's history.
 
 ## Test plan
-- [x] Types, 53 tests and the production build pass
+- [x] Types, tests and the production build pass
+- [x] `pnpm check:site` passes, including every project link
 - [x] Browser run at five widths, with no console errors
 - [ ] Open the preview on a real phone
-- [ ] Benjamin is happy with his portrait being public
