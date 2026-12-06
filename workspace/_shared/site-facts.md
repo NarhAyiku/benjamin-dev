@@ -7,6 +7,7 @@
 | Featured projects and their live sites | `server/featuredProjects.ts` |
 | Projects hidden from the site (coursework, profile repo) | `HIDDEN_REPOS` in `server/featuredProjects.ts` |
 | Benjamin worked on EventSync | stated by owner, 2026-12-06 |
+| What each project does | its write-up in `content/projects/` |
 | Counts of projects and live sites | computed in `client/src/components/home/Work.tsx` |
 
 ## Removed because nothing backed them up

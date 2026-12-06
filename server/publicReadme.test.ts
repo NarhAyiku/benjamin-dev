@@ -19,14 +19,14 @@ describe("github.readme", () => {
   it("asks GitHub's public address and never sends the token", async () => {
     vi.mocked(axios.get).mockResolvedValue({ status: 200, data: "# Hello" });
 
-    expect(await readReadme("rinamas")).toEqual({
+    expect(await readReadme("new-project")).toEqual({
       content: "# Hello",
       source: "github",
     });
     expect(axios.get).toHaveBeenCalledTimes(1);
     const [url, config] = vi.mocked(axios.get).mock.calls[0];
     expect(url).toBe(
-      "https://raw.githubusercontent.com/NarhAyiku/rinamas/HEAD/README.md"
+      "https://raw.githubusercontent.com/NarhAyiku/new-project/HEAD/README.md"
     );
     expect(JSON.stringify(config)).not.toContain("test-token");
   });
@@ -40,13 +40,15 @@ describe("github.readme", () => {
     });
   });
 
-  it.each([
-    ["is missing", () => Promise.resolve({ status: 404, data: "" })],
-    ["can't load", () => Promise.reject(new Error("timeout"))],
-  ])("uses the write-up in this repo when the README %s", async (_, reply) => {
-    vi.mocked(axios.get).mockImplementation(reply);
-
+  it("shows the write-up in this repo without asking GitHub", async () => {
     expect((await readReadme("inkwave")).source).toBe("local");
+    expect(axios.get).not.toHaveBeenCalled();
+  });
+
+  it("returns nothing when GitHub can't be reached", async () => {
+    vi.mocked(axios.get).mockRejectedValue(new Error("timeout"));
+
+    expect((await readReadme("some-other-repo")).content).toBeNull();
   });
 
   it.each([".", ".."])("rejects %s as a name", async name => {

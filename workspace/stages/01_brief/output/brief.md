@@ -1,15 +1,17 @@
 status: approved
 
-# Moving portrait and project carousel
+# Visitor pages for every project
 
-- **Lane:** redesign
-- **Why:** the owner wants Benjamin's portrait cut out and reacting to the mouse, and the projects in a slider. They tried it on localhost and said to ship it.
+- **Lane:** content
+- **Why:** "Read more" on RINAMAS has good pictures and speaks to customers. The other projects showed developer notes. The owner wants them all to match, without details visitors don't need.
 
 ## Changes
-1. Redraw the portrait with finer dots, clean edges and his true skin tone. Proof: side by side with the photo.
-2. Make it move: dots scatter under the cursor, he leans towards it, and dust drifts behind. Proof: tests and a browser run.
-3. Keep the light behind him steady. Proof: brightness measured over 6 seconds.
-4. Put projects with pictures in a carousel. Proof: a browser run of autoplay, drag, arrows, hover and pause.
+1. Give all ten projects a page that opens like RINAMAS: logo, full name, tagline, links, then a big picture, each in its own brand. Proof: a test, and every window opened in a browser.
+2. Show these pages before any GitHub README. Proof: a test.
+3. Keep setup steps, settings, admin pages and work status out of them. Proof: a test.
+4. Make the window easy to read on phones. Proof: screenshots.
+5. Match two names to their logos: Bookwave (was inkwave) and VS Bites. Proof: the products' own screens and logo.
+6. Show one plain message instead of a code error when a page breaks. Proof: a browser run with a missing file.
 
 ## Not changing
-- Colours, copy, and which projects appear.
+- No pictures from behind a login. They could show customers' details.

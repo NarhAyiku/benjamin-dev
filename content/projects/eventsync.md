@@ -1,26 +1,35 @@
+<div align="center">
+
+<img src="/projects/eventsync/badge.webp" alt="EventSync logo" width="96">
+
 # EventSync
-> Event pages, registration and QR tickets for Ghana.
 
-**Live**: [eventsync.ikieguy.online](https://eventsync.ikieguy.online)
+**Host your next event in style.**
 
-## Overview
+[**eventsync.ikieguy.online**](https://eventsync.ikieguy.online) &nbsp;·&nbsp; [For organizers](https://eventsync.ikieguy.online/organizers) &nbsp;·&nbsp; [About](https://eventsync.ikieguy.online/about)
 
-EventSync helps people in Ghana find events and helps organizers run them. Organizers publish a page and share one link. Guests register, free or paid, and get a digital ticket. I worked on it with the Ikieguy Software team.
+<br>
 
-## Key Features
+<img src="/shots/eventsync.webp" alt="EventSync home page: Host your next concert in style" width="100%">
 
-- **Find events** by city, category, format and price, in person or online
-- **Event pages** with sessions and ticket types
-- **QR tickets** for every confirmed registration
-- **Mobile Money and card payments** through Paystack
-- **Registration list** so organizers can see who is coming, and to which session
+</div>
 
-## Tech Stack
+## Find your kind of event
 
-- Next.js, React and TypeScript
-- Supabase (Postgres)
-- Tailwind CSS and Framer Motion
+<img src="/projects/eventsync/categories.webp" alt="Event categories: business, technology, creative, music, community, faith, food and online" width="100%">
 
-## Status
+From tech meetups to worship nights, in your city or online. Register in seconds and get a digital ticket.
 
-Live. The code is private.
+## Run the event, not the paperwork
+
+<img src="/projects/eventsync/organizers.webp" alt="The organizers page: Run the event. We will carry the admin." width="100%">
+
+Publish a page, set your tickets and watch registrations arrive. Guests pay with Mobile Money or card.
+
+## Your ticket is on your phone
+
+<img src="/projects/eventsync/phones.webp" alt="EventSync on a phone" width="100%">
+
+I worked on EventSync with the Ikieguy Software team.
+
+**Built with** Next.js, React and Supabase.

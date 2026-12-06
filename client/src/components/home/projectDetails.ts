@@ -27,7 +27,7 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
   [
     "inkwave",
     {
-      title: "inkwave",
+      title: "Bookwave",
       line: "AI audiobooks you can talk to",
       shot: "/shots/inkwave.webp",
     },
@@ -66,7 +66,7 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
   ],
   [
     "V-S-Bites-foodappp",
-    { title: "V's Bites", line: "Food ordering app for campus deliveries" },
+    { title: "VS Bites", line: "Food ordering app for campus deliveries" },
   ],
   [
     "Medusa_Store",

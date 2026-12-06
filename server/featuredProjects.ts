@@ -104,6 +104,8 @@ export const LIVE_URL_OVERRIDES: Record<string, string> = {
   // deployment gives it a real Microlink screenshot instead of the
   // generative "BD" placeholder.
   "benjamin-dev": "https://benjamin-dev-pink.vercel.app",
+  // The company's own domain, instead of the vercel.app address on GitHub.
+  drillcorpresources: "https://www.drillcorpresources.com",
 };
 
 export function getLiveUrlOverride(name: string): string | undefined {

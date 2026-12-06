@@ -61,31 +61,25 @@ export const appRouter = router({
       .query(async ({ input }): Promise<ReadmeResponse> => {
         const { name } = input;
 
-        // Resolve the GitHub owner: featured projects live under a different
-        // org, everything else defaults to the portfolio's primary account.
-        const featured = findFeaturedProject(name);
-        const owner = featured?.owner ?? GITHUB_USERNAME;
+        // 1. The write-up in content/projects, made for visitors.
+        const local = await loadLocalReadme(name);
+        if (local) {
+          return { content: local, source: "local" };
+        }
 
-        // 1. The README anyone can see on GitHub.
+        // 2. For a new project without one, the README anyone can see on
+        // GitHub. Featured projects can live under another owner.
+        const owner = findFeaturedProject(name)?.owner ?? GITHUB_USERNAME;
         try {
-          const fresh = await fetchGitHubReadme(name, owner);
-          if (fresh) {
+          const readme = await fetchGitHubReadme(name, owner);
+          if (readme) {
             return {
-              content: resolveReadmeLinks(fresh, owner, name),
+              content: resolveReadmeLinks(readme, owner, name),
               source: "github",
             };
           }
         } catch (err) {
-          console.warn(
-            `[GitHub Router] README fetch failed for ${name}, falling back:`,
-            err
-          );
-        }
-
-        // 2. The write-up in content/projects.
-        const local = await loadLocalReadme(name);
-        if (local) {
-          return { content: local, source: "local" };
+          console.warn(`[GitHub Router] README fetch failed for ${name}:`, err);
         }
 
         return { content: null, source: null };
