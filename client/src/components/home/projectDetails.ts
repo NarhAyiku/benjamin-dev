@@ -60,7 +60,8 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
     "MDCS---Manuscript-Digitization-and-Comparison-System",
     {
       title: "MDCS",
-      line: "Checks handwritten manuscripts against the published book",
+      line: "Turns photos of old Ghanaian books into text you can edit",
+      shot: "/shots/mdcs.webp",
     },
   ],
   ["benjamin-dev", { title: "benjamin-dev", line: "This site" }],

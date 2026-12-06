@@ -12,6 +12,8 @@ import { trpc } from "@/lib/trpc";
 
 interface ProjectReadmeDialogProps {
   projectName: string | null;
+  /** Heading to show instead of the repo name. */
+  title?: string;
   projectUrl?: string | null;
   liveUrl?: string | null;
   open: boolean;
@@ -20,6 +22,7 @@ interface ProjectReadmeDialogProps {
 
 export default function ProjectReadmeDialog({
   projectName,
+  title,
   projectUrl,
   liveUrl,
   open,
@@ -43,7 +46,7 @@ export default function ProjectReadmeDialog({
           <div className="flex items-start justify-between gap-4 pr-8">
             <div className="flex-1 min-w-0">
               <DialogTitle className="text-xl font-semibold tracking-tight break-words text-primary">
-                {projectName ?? "README.md"}
+                {title ?? projectName ?? "README.md"}
               </DialogTitle>
             </div>
             <div className="flex items-center gap-3 flex-shrink-0">

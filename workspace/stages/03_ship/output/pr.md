@@ -1,23 +1,20 @@
 status: open
 
-# Black and white site with a dithered portrait
+# Add MDCS to the projects
 
-**Merging this updates the live site.** It includes the launch fixes from #2, so this is the only pull request to merge. It replaces #3 and #4.
+**Merging this updates the live site.** It includes the black and white redesign from #5, so you can merge #5 first or merge only this one.
 
 ## What visitors will see
-- Benjamin's portrait in black and white dots, in the style of the Select26 speakers.
-- A black and white site. Only the project screenshots have colour.
-- Four projects in a clean grid with full-colour screenshots, then the rest as a list.
-- One page, with `/work`, `/about` and `/contact` as real addresses.
-- A large email address with a copy button.
-- Everything from #2: working links, real page title and share image, a lighter page and patched packages.
+- MDCS with a picture, a short title and "Turns photos of old Ghanaian books into text you can edit".
+- Links to the code and "Read more". There is no live link, because Render has suspended the MDCS site.
+- The plain project list beside the fifth picture, so the grid has no gap.
+- Short project names at the top of every "Read more" window.
 
-## Under the hood
-- If GitHub is down or rate-limited, the page uses a saved project list. Refresh it with `python3 scripts/save-projects.py`.
-- `pic.jpeg` is removed because it showed other people. It is still in the repo's history.
+## When the MDCS site is back
+Set its address as the website on the MDCS GitHub repo. The "Open the site" link then appears by itself. Update the Status section in its `content/projects/` file too.
 
 ## Test plan
-- [x] Types, tests and the production build pass
+- [x] Types, 53 tests and the production build pass
 - [x] `pnpm check:site` passes, including every project link
-- [x] Browser run at five widths, with no console errors
-- [ ] Open the preview on a real phone
+- [x] Browser run at six widths, with no console errors
+- [ ] Look at the MDCS picture and line on the preview

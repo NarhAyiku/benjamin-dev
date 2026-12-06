@@ -144,6 +144,7 @@ export default function Work({ projects, isLoading }: WorkSummaryProps) {
         <Suspense fallback={null}>
           <ProjectReadmeDialog
             projectName={readme.name}
+            title={readme.title}
             projectUrl={readme.url}
             liveUrl={readme.liveUrl}
             open
