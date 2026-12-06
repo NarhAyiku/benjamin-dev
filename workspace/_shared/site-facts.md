@@ -3,10 +3,10 @@
 | Fact | Source |
 |---|---|
 | Name: Benjamin Narh. Role: AI and software engineer. Based in Accra, Ghana | owner's original copy |
-| Contact details | `client/src/components/sections/Contact.tsx` |
+| Contact details | `client/src/components/home/owner.ts` |
 | Featured projects and their live sites | `server/featuredProjects.ts` |
 | Projects hidden from the site (coursework, profile repo) | `HIDDEN_REPOS` in `server/featuredProjects.ts` |
-| Counts of live sites, projects and languages | computed in `client/src/components/sections/ProjectStats.tsx` |
+| Counts of projects and live sites | computed in `client/src/components/home/Work.tsx` |
 
 ## Removed because nothing backed them up
 

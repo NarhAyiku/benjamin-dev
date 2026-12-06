@@ -6,13 +6,14 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
+// Keep in step with the rewrites in vercel.json.
+const HOME_PATHS = /^\/(?:work|about|contact)?\/?$/;
+
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      {/* One route, so moving between sections keeps the page mounted. */}
+      <Route path={HOME_PATHS} component={Home} />
       <Route component={NotFound} />
     </Switch>
   );
