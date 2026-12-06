@@ -84,12 +84,21 @@ const featured: readonly PublicProject[] = FEATURED_PROJECTS.map(
   })
 );
 
-/** Featured projects first, then every other synced repo that isn't hidden. */
+/**
+ * Featured projects first, then every other synced repo that isn't hidden. A
+ * featured project gets its code link from the synced repos, which are public.
+ */
 export function buildProjectList(
   repos: readonly SourceRepo[]
 ): PublicProject[] {
   return [
-    ...featured,
+    ...featured.map(project => ({
+      ...project,
+      url:
+        project.url ??
+        repos.find(repo => repo.name === project.name)?.url ??
+        null,
+    })),
     ...repos
       .filter(repo => !isHiddenRepo(repo.name))
       .filter(repo => !findFeaturedProject(repo.name))

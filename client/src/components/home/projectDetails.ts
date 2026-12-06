@@ -49,6 +49,14 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
     },
   ],
   [
+    "eventsync",
+    {
+      title: "EventSync",
+      line: "Event pages, registration and QR tickets for Ghana",
+      shot: "/shots/eventsync.webp",
+    },
+  ],
+  [
     "drillcorpresources",
     {
       title: "DrillCorp Resources",
@@ -58,7 +66,7 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
   ],
   [
     "V-S-Bites-foodappp",
-    { title: "V&S Bites", line: "Food ordering app for phones and the web" },
+    { title: "V's Bites", line: "Food ordering app for campus deliveries" },
   ],
   [
     "Medusa_Store",

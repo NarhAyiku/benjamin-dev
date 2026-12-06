@@ -26,8 +26,4 @@ It has two parts:
 
 ## Status
 
-The hosted version is offline for now. The code is public, and you can run it on your own computer.
-
-## Links
-
-- GitHub: https://github.com/NarhAyiku/MDCS---Manuscript-Digitization-and-Comparison-System
+The hosted version is offline for now.

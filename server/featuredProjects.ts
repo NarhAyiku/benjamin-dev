@@ -15,9 +15,9 @@ export interface FeaturedProject {
   owner: string;
   /** Short blurb shown on the card. */
   description: string;
-  /** Deployed site URL (shown as a "live" link). */
-  liveUrl: string;
-  /** GitHub repo URL. Leave out while the repo is private: visitors get a 404. */
+  /** Deployed site URL (shown as a "live" link). Leave out while it's down. */
+  liveUrl?: string;
+  /** GitHub repo URL. Leave out: public NarhAyiku repos are linked automatically. */
   githubUrl?: string;
   /** Primary language badge text. */
   language: string;
@@ -52,6 +52,23 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     liveUrl: "https://genglobalghana.com",
     language: "TypeScript",
     topics: ["nextjs", "react", "tailwind"],
+  },
+  {
+    name: "MDCS---Manuscript-Digitization-and-Comparison-System",
+    owner: "NarhAyiku",
+    description:
+      "Turns photos of old Ghanaian books and manuscripts into text you can edit.",
+    language: "Python",
+    topics: ["ocr", "manuscript", "streamlit", "twi"],
+  },
+  {
+    name: "eventsync",
+    owner: "Ikieguy-Softwaree",
+    description:
+      "Event platform for Ghana: event pages, registration, QR tickets and Mobile Money payments.",
+    liveUrl: "https://eventsync.ikieguy.online",
+    language: "TypeScript",
+    topics: ["events", "ticketing", "nextjs", "supabase"],
   },
 ];
 
