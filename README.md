@@ -7,7 +7,7 @@ Personal developer portfolio for **Ayiku Narh** (BlAcQW) — a terminal-themed, 
 
 ## Overview
 
-A single-page portfolio built as a fullstack TypeScript app. The frontend is a Vite + React SPA with a dithered portrait, a lavender accent and a near-black base. The backend is an Express + tRPC server that:
+A single-page portfolio built as a fullstack TypeScript app. The frontend is a Vite + React SPA in black and white, with a dithered portrait. The backend is an Express + tRPC server that:
 
 - Pulls all public repos from GitHub (`NarhAyiku`) on every visit
 - Merges them with a hand-curated list of **featured projects** that live under different orgs
@@ -34,7 +34,7 @@ The same Express app runs three ways:
 - **Featured projects registry** — curated projects from other orgs (e.g. Ikieguy-Softwaree) are prepended to the list with a "Featured" badge and their own live links
 - **README modal** — click any card to read the project's full README in-place, rendered from GitHub with a cached fallback
 - **Project screenshots** — stored in [`client/public/shots/`](client/public/shots) and matched to repos in `projectDetails.ts`
-- **Dithered portrait** — four lavender tones in a dot grid, 4 KB; rebuild it with `python3 scripts/generate-portrait.py PHOTO`
+- **Dithered portrait** — four greys in a dot grid, 3 KB; rebuild it with `python3 scripts/generate-portrait.py PHOTO`
 - **liveUrl overrides** — projects whose GitHub `homepage` field isn't set can still advertise a deployed site via [`server/featuredProjects.ts`](server/featuredProjects.ts)
 
 ## Quick Start

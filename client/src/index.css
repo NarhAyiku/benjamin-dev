@@ -47,7 +47,7 @@
 /*
  * Palette ported from https://nadhir.dev/ (Tailwind v3 HSL tokens).
  * Dark-first: both :root and .dark resolve to the same near-black +
- * lavender-primary theme so the look is consistent regardless of whether
+ * black and white theme so the look is consistent regardless of whether
  * the app toggles the `dark` class.
  */
 :root {
@@ -56,73 +56,73 @@
   /* shadcn tokens — exact Nadhir dark values */
   --background: hsl(0 0% 3%);
   --foreground: hsl(0 0% 98%);
-  --card: hsl(240 10% 3.9%);
+  --card: hsl(0 0% 3.9%);
   --card-foreground: hsl(0 0% 98%);
-  --popover: hsl(240 10% 3.9%);
+  --popover: hsl(0 0% 3.9%);
   --popover-foreground: hsl(0 0% 98%);
-  --primary: hsl(263 77% 73%);
-  --primary-foreground: hsl(263 45% 10%);
-  --secondary: hsl(240 3.7% 15.9%);
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(0 0% 4%);
+  --secondary: hsl(0 0% 15.9%);
   --secondary-foreground: hsl(0 0% 98%);
-  --muted: hsl(240 3.7% 15.9%);
-  --muted-foreground: hsl(240 5% 64.9%);
-  --accent: hsl(240 3.7% 15.9%);
+  --muted: hsl(0 0% 15.9%);
+  --muted-foreground: hsl(0 0% 64.9%);
+  --accent: hsl(0 0% 15.9%);
   --accent-foreground: hsl(0 0% 98%);
   --destructive: hsl(0 62.8% 30.6%);
   --destructive-foreground: hsl(0 0% 98%);
-  --border: hsl(240 3.7% 15.9%);
-  --input: hsl(240 3.7% 15.9%);
-  --ring: hsl(263 77% 73%);
+  --border: hsl(0 0% 15.9%);
+  --input: hsl(0 0% 15.9%);
+  --ring: hsl(0 0% 98%);
 
-  --chart-1: hsl(263 77% 73%);
+  --chart-1: hsl(0 0% 98%);
   --chart-2: hsl(198 100% 50%);
-  --chart-3: hsl(262 100% 59%);
+  --chart-3: hsl(0 0% 50%);
   --chart-4: hsl(34 100% 65%);
   --chart-5: hsl(0 100% 50%);
 
-  --sidebar: hsl(240 10% 3.9%);
+  --sidebar: hsl(0 0% 3.9%);
   --sidebar-foreground: hsl(0 0% 98%);
-  --sidebar-primary: hsl(263 77% 73%);
+  --sidebar-primary: hsl(0 0% 98%);
   --sidebar-primary-foreground: hsl(0 0% 98%);
-  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent: hsl(0 0% 15.9%);
   --sidebar-accent-foreground: hsl(0 0% 98%);
-  --sidebar-border: hsl(240 3.7% 15.9%);
-  --sidebar-ring: hsl(263 77% 73%);
+  --sidebar-border: hsl(0 0% 15.9%);
+  --sidebar-ring: hsl(0 0% 98%);
 }
 
 .dark {
   --background: hsl(0 0% 3%);
   --foreground: hsl(0 0% 98%);
-  --card: hsl(240 10% 3.9%);
+  --card: hsl(0 0% 3.9%);
   --card-foreground: hsl(0 0% 98%);
-  --popover: hsl(240 10% 3.9%);
+  --popover: hsl(0 0% 3.9%);
   --popover-foreground: hsl(0 0% 98%);
-  --primary: hsl(263 77% 73%);
-  --primary-foreground: hsl(263 45% 10%);
-  --secondary: hsl(240 3.7% 15.9%);
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(0 0% 4%);
+  --secondary: hsl(0 0% 15.9%);
   --secondary-foreground: hsl(0 0% 98%);
-  --muted: hsl(240 3.7% 15.9%);
-  --muted-foreground: hsl(240 5% 64.9%);
-  --accent: hsl(240 3.7% 15.9%);
+  --muted: hsl(0 0% 15.9%);
+  --muted-foreground: hsl(0 0% 64.9%);
+  --accent: hsl(0 0% 15.9%);
   --accent-foreground: hsl(0 0% 98%);
   --destructive: hsl(0 62.8% 30.6%);
   --destructive-foreground: hsl(0 0% 98%);
-  --border: hsl(240 3.7% 15.9%);
-  --input: hsl(240 3.7% 15.9%);
-  --ring: hsl(263 77% 73%);
-  --chart-1: hsl(263 77% 73%);
+  --border: hsl(0 0% 15.9%);
+  --input: hsl(0 0% 15.9%);
+  --ring: hsl(0 0% 98%);
+  --chart-1: hsl(0 0% 98%);
   --chart-2: hsl(198 100% 50%);
-  --chart-3: hsl(262 100% 59%);
+  --chart-3: hsl(0 0% 50%);
   --chart-4: hsl(34 100% 65%);
   --chart-5: hsl(0 100% 50%);
-  --sidebar: hsl(240 10% 3.9%);
+  --sidebar: hsl(0 0% 3.9%);
   --sidebar-foreground: hsl(0 0% 98%);
-  --sidebar-primary: hsl(263 77% 73%);
+  --sidebar-primary: hsl(0 0% 98%);
   --sidebar-primary-foreground: hsl(0 0% 98%);
-  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent: hsl(0 0% 15.9%);
   --sidebar-accent-foreground: hsl(0 0% 98%);
-  --sidebar-border: hsl(240 3.7% 15.9%);
-  --sidebar-ring: hsl(263 77% 73%);
+  --sidebar-border: hsl(0 0% 15.9%);
+  --sidebar-ring: hsl(0 0% 98%);
 }
 
 @layer base {

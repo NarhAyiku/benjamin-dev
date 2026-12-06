@@ -56,6 +56,13 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
     "Medusa_Store",
     { title: "Medusa Store", line: "Online store service with Paystack" },
   ],
+  [
+    "MDCS---Manuscript-Digitization-and-Comparison-System",
+    {
+      title: "MDCS",
+      line: "Checks handwritten manuscripts against the published book",
+    },
+  ],
   ["benjamin-dev", { title: "benjamin-dev", line: "This site" }],
 ]);
 

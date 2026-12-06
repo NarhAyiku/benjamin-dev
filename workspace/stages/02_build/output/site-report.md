@@ -11,9 +11,10 @@ pass
 - [x] Pinch-zoom allowed
 - [x] HTML under 20 KB (2 KB)
 - [x] First-load script under 300 KB gzipped (127 KB)
-- [x] GitHub sync returned projects (5 synced)
+- [x] GitHub sync returned projects (6 synced)
 - [x] inkwave: https://inkwave.ikieguy.online (200)
 - [x] Loadpro: https://loadpro.ikieguy.online (200)
+- [x] MDCS---Manuscript-Digitization-and-Comparison-System: https://github.com/NarhAyiku/MDCS---Manuscript-Digitization-and-Comparison-System (200)
 - [x] rinamas: https://github.com/NarhAyiku/rinamas (200)
 - [x] rinamas: https://rinamas.com (200)
 - [x] Medusa_Store: https://github.com/NarhAyiku/Medusa_Store (200)

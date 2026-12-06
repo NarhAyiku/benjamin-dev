@@ -6,9 +6,9 @@ export default function Portrait() {
     <img
       className="portrait"
       src="/portrait.png"
-      alt="Portrait of Benjamin Narh, drawn in lavender dots"
-      width={150}
-      height={144}
+      alt="Portrait of Benjamin Narh, in black and white dots"
+      width={144}
+      height={192}
     />
   );
 }
