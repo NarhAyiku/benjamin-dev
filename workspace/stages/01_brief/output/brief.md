@@ -1,17 +1,14 @@
 status: approved
 
-# Visitor pages for every project
+# Robots behind the portrait, and no crash after updates
 
-- **Lane:** content
-- **Why:** "Read more" on RINAMAS has good pictures and speaks to customers. The other projects showed developer notes. The owner wants them all to match, without details visitors don't need.
+- **Lane:** redesign
+- **Why:** the owner wants two AI robots behind Benjamin. They also hit an error on "Read more" in a tab that was open while the site was rebuilt. They tried both on localhost and said to ship it all.
 
 ## Changes
-1. Give all ten projects a page that opens like RINAMAS: logo, full name, tagline, links, then a big picture, each in its own brand. Proof: a test, and every window opened in a browser.
-2. Show these pages before any GitHub README. Proof: a test.
-3. Keep setup steps, settings, admin pages and work status out of them. Proof: a test.
-4. Make the window easy to read on phones. Proof: screenshots.
-5. Match two names to their logos: Bookwave (was inkwave) and VS Bites. Proof: the products' own screens and logo.
-6. Show one plain message instead of a code error when a page breaks. Proof: a browser run with a missing file.
+1. Put two robots behind him: one down at his shoulder on the left, one up by his ear on the right. Proof: screenshots.
+2. Make them turn to watch the cursor. Proof: `botGaze.test.ts` and a browser run.
+3. Reload an open tab when an update has replaced its files. Proof: `staleBuild.test.ts`, and a browser run that failed before the fix.
 
 ## Not changing
-- No pictures from behind a login. They could show customers' details.
+- The portrait, the carousel and the project pages.

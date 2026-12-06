@@ -1,22 +1,21 @@
 status: open
 
-# Visitor pages for every project
+# Robots behind the portrait, and no crash after updates
 
 **Merging this updates the live site.**
 
 ## What visitors will see
-- "Read more" on all ten projects now opens like the RINAMAS one: logo, full name, tagline, links and a big picture, each in its own brand.
-- No setup steps, settings, admin pages or task lists.
-- A cleaner window on phones.
-- One plain message with a Refresh button if a page breaks, instead of a code error.
-- "inkwave" is now "Bookwave", the name on the product itself. The food app is "VS Bites", as on its logo.
+- Two robots behind Benjamin, drawn in the same dots. They turn their heads to watch the cursor and bob gently.
+- No more error on "Read more" in a tab that was open while the site was updated. The page refreshes itself instead.
 
 ## Under the hood
-- Pages live in `content/projects/` and are shown before any GitHub README.
-- Refresh the pictures with `python3 scripts/capture-projects.py`.
+- The robots are simple 3D shapes rendered by `scripts/generate-bots.py`, about 30 KB in total.
+- They stay still for visitors who turn off animations.
+- The refresh happens at most once every 30 seconds, so a missing file can't cause a loop.
 
 ## Test plan
-- [x] Types, 99 tests and the production build pass
+- [x] Types, tests and the production build pass
 - [x] `pnpm check:site` passes, including every project link
-- [x] All ten windows opened on phone and desktop sizes
-- [ ] Confirm the names "Bookwave" and "VS Bites"
+- [x] Browser run at five widths with no errors, and all seven carousel "Read more" windows
+- [x] Missing-file test: crashed before the fix, recovers after it
+- [ ] Try it on a real phone
