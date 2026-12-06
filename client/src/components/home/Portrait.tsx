@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { animateDust } from "./animateDust";
 import { animatePortrait } from "./animatePortrait";
+import Bots from "./Bots";
 import "./portrait.css";
 
-/** Benjamin in dots, with dust drifting behind him. */
+/** Benjamin in dots, with robots and drifting dust behind him. */
 export default function Portrait() {
   const dust = useRef<HTMLCanvasElement>(null);
   const picture = useRef<HTMLImageElement>(null);
@@ -23,6 +24,7 @@ export default function Portrait() {
   return (
     <div className="portrait">
       <canvas ref={dust} className="portrait-dust" aria-hidden="true" />
+      <Bots />
       <img
         ref={picture}
         src="/portrait.png"

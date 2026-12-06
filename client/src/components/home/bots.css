@@ -1,0 +1,68 @@
+/*
+ * Each robot is a strip of 13 pictures, 112x136 dots each, on the same dot grid
+ * as the portrait. Places are in portrait dots, from its top left corner.
+ */
+.bots {
+  position: absolute;
+  inset: 0;
+}
+
+.bot {
+  position: absolute;
+  top: calc(var(--y) * var(--dot));
+  left: calc(var(--x) * var(--dot));
+}
+
+.bot i {
+  display: block;
+  width: calc(112 * var(--dot));
+  height: calc(136 * var(--dot));
+  background-position: calc(var(--frame, 6) * -112 * var(--dot)) 0;
+  background-size: calc(13 * 112 * var(--dot)) 100%;
+  image-rendering: pixelated;
+}
+
+/* Down at his shoulder, on the left. */
+.bot-shoulder {
+  --x: -8;
+  --y: 74;
+}
+
+/* Up by his ear, on the right. */
+.bot-ear {
+  --x: 182;
+  --y: 8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Step in from behind him, then bob gently. */
+  .bot {
+    animation: bot-in 1.2s 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .bot-ear {
+    animation-delay: 1s;
+  }
+
+  .bot i {
+    animation: bot-bob 5s ease-in-out infinite alternate;
+  }
+
+  .bot-ear i {
+    animation-duration: 6.2s;
+    animation-delay: -2s;
+  }
+
+  @keyframes bot-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(40 * var(--dot)));
+    }
+  }
+
+  @keyframes bot-bob {
+    to {
+      transform: translateY(calc(5 * var(--dot)));
+    }
+  }
+}
