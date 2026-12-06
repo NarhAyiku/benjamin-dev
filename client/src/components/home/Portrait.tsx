@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { animateDust } from "./animateDust";
 import { animatePortrait } from "./animatePortrait";
+import { sweepOnPhones } from "./cursor";
 import Bots from "./Bots";
 import "./portrait.css";
 
 /** Benjamin in dots, with robots and drifting dust behind him. */
 export default function Portrait() {
+  const frame = useRef<HTMLDivElement>(null);
   const dust = useRef<HTMLCanvasElement>(null);
   const picture = useRef<HTMLImageElement>(null);
   const cover = useRef<HTMLCanvasElement>(null);
@@ -20,9 +22,13 @@ export default function Portrait() {
     if (!isLoaded || !cover.current || !picture.current) return;
     return animatePortrait(cover.current, picture.current);
   }, [isLoaded]);
+  useEffect(
+    () => (frame.current ? sweepOnPhones(frame.current) : undefined),
+    []
+  );
 
   return (
-    <div className="portrait">
+    <div ref={frame} className="portrait">
       <canvas ref={dust} className="portrait-dust" aria-hidden="true" />
       <Bots />
       <img

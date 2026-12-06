@@ -1,14 +1,14 @@
 status: approved
 
-# Robots behind the portrait, and no crash after updates
+# The animations work on phones
 
-- **Lane:** redesign
-- **Why:** the owner wants two AI robots behind Benjamin. They also hit an error on "Read more" in a tab that was open while the site was rebuilt. They tried both on localhost and said to ship it all.
+- **Lane:** fix
+- **Why:** the portrait effects waited for a mouse, so phones missed them. The owner wants them on both.
 
 ## Changes
-1. Put two robots behind him: one down at his shoulder on the left, one up by his ear on the right. Proof: screenshots.
-2. Make them turn to watch the cursor. Proof: `botGaze.test.ts` and a browser run.
-3. Reload an open tab when an update has replaced its files. Proof: `staleBuild.test.ts`, and a browser run that failed before the fix.
+1. Scatter the dots and turn the robots for a finger, even while scrolling. Proof: a touch test.
+2. Play the effect by itself on phones every few seconds. Proof: a run on emulated Android and iPhone.
+3. Keep the carousel moving after a tap. Proof: a touch test.
 
 ## Not changing
-- The portrait, the carousel and the project pages.
+- How it works with a mouse.

@@ -1,3 +1,4 @@
+import { watchCursor, type Point } from "./cursor";
 import { createDots, drawDots, moveDots, type Cursor } from "./portraitDots";
 
 const STEP_MS = 1000 / 60;
@@ -77,10 +78,18 @@ export function animatePortrait(
     frameStyle?.setProperty("--lean-x", `${(x * LEAN).toFixed(1)}px`);
     frameStyle?.setProperty("--lean-y", `${(y * LEAN).toFixed(1)}px`);
   };
-  const follow = (event: PointerEvent) => {
+  const leave = () => {
+    cursor = AWAY;
+    lean(0, 0);
+  };
+  const follow = (point: Point | null) => {
+    if (!point) {
+      leave();
+      return;
+    }
     const box = picture.getBoundingClientRect();
-    const x = ((event.clientX - box.left) / box.width) * columns;
-    const y = ((event.clientY - box.top) / box.height) * source.height;
+    const x = ((point.clientX - box.left) / box.width) * columns;
+    const y = ((point.clientY - box.top) / box.height) * source.height;
     const isOver = x > 0 && y > 0 && x < columns && y < source.height;
     const wasOver = cursor.isOver;
     cursor = isOver
@@ -99,23 +108,9 @@ export function animatePortrait(
     lean((x / columns) * 2 - 1, (y / source.height) * 2 - 1);
     start();
   };
-  const leave = () => {
-    cursor = AWAY;
-    lean(0, 0);
-  };
-  const liftFinger = (event: PointerEvent) => {
-    if (event.pointerType !== "mouse") leave();
-  };
-
-  window.addEventListener("pointermove", follow);
-  window.addEventListener("pointerup", liftFinger);
-  window.addEventListener("pointercancel", leave);
-  document.documentElement.addEventListener("pointerleave", leave);
+  const stopWatching = watchCursor(follow);
   return () => {
     cancelAnimationFrame(frame);
-    window.removeEventListener("pointermove", follow);
-    window.removeEventListener("pointerup", liftFinger);
-    window.removeEventListener("pointercancel", leave);
-    document.documentElement.removeEventListener("pointerleave", leave);
+    stopWatching();
   };
 }
