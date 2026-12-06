@@ -1,46 +1,19 @@
-# Project Fallback Docs
+# Project write-ups
 
-Curated markdown documentation for projects listed on the terminal portfolio.
+What visitors see when they open "Read more". One file per project, named after
+its GitHub repo. A project without a file shows its public GitHub README.
 
-## How it works
+## Write for visitors
 
-When a visitor clicks a project card on the portfolio, the server tries to
-fetch the README in this order:
+- Start with a picture, then say what the project does for people.
+- Keep it short: what it is, how it works, what it's built with.
+- Leave out setup steps, settings, admin pages, task lists and work status.
+- Only claim what the project does today.
 
-1. **Live GitHub README** — `GET /repos/NarhAyiku/{name}/readme`
-2. **Database cache** — last persisted README for that project
-3. **Local curated fallback** — `content/projects/{name}.md` (this directory)
+`writeUps.test.ts` checks that every project has a write-up with working pictures
+and no developer talk.
 
-The file name must match the **exact GitHub repo name** (case-sensitive),
-with the `.md` extension.
+## Pictures
 
-## Template
-
-```markdown
-# Project Name
-> One-line tagline
-
-## Overview
-What the project is and why it exists.
-
-## Tech Stack
-- Language / framework
-- Key libraries
-
-## Key Features
-- Bullet list of what it does
-
-## Status
-Active / Paused / Archived — short sentence on where it is.
-
-## Links
-- GitHub: https://github.com/NarhAyiku/project-name
-```
-
-## Adding a new fallback
-
-1. Create `content/projects/{exact-repo-name}.md` using the template above.
-2. Commit and redeploy. No code changes needed — the server picks it up at
-   request time.
-3. If the project gets a real README on GitHub later, the live fetch takes
-   precedence automatically.
+They live in `client/public/projects/`. Refresh them with
+`python3 scripts/capture-projects.py`, which only opens pages anyone can see.

@@ -1,26 +1,25 @@
-# EventSync
-> Event pages, registration and QR tickets for Ghana.
+![EventSync home page: Host your next concert in style](/shots/eventsync.webp)
 
-**Live**: [eventsync.ikieguy.online](https://eventsync.ikieguy.online)
+# Events in Ghana, all in one place
 
-## Overview
+Find something to do, or host your own event. Share one link, and every guest who registers gets a digital ticket. I worked on EventSync with the Ikieguy Software team.
 
-EventSync helps people in Ghana find events and helps organizers run them. Organizers publish a page and share one link. Guests register, free or paid, and get a digital ticket. I worked on it with the Ikieguy Software team.
+[**Open EventSync**](https://eventsync.ikieguy.online)
 
-## Key Features
+## Find your kind of event
 
-- **Find events** by city, category, format and price, in person or online
-- **Event pages** with sessions and ticket types
-- **QR tickets** for every confirmed registration
-- **Mobile Money and card payments** through Paystack
-- **Registration list** so organizers can see who is coming, and to which session
+![Event categories: business, technology, creative, music, community, faith, food and online](/projects/eventsync/categories.webp)
 
-## Tech Stack
+From tech meetups to worship nights, in your city or online.
 
-- Next.js, React and TypeScript
-- Supabase (Postgres)
-- Tailwind CSS and Framer Motion
+## Run the event, not the paperwork
 
-## Status
+![The organizers page: Run the event. We'll carry the admin.](/projects/eventsync/organizers.webp)
 
-Live. The code is private.
+Publish a page, set your tickets and watch registrations arrive. Guests pay with Mobile Money or card.
+
+## Your ticket is on your phone
+
+![EventSync on a phone](/projects/eventsync/phones.webp)
+
+**Built with** Next.js, React and Supabase.

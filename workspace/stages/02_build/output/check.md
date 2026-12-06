@@ -1,12 +1,13 @@
 pass
 
-# Keep MDCS on the site, add EventSync and correct V's Bites
+# Visitor pages for every project
 
 done-or-ask: `done` (reserved: no, scripts: yes, evidence: yes)
 
-1. **EventSync:** the card, live link and write-up work on the built site. The write-up follows the live site, and the owner stated they worked on it.
-2. **V's Bites:** the name comes from the app's welcome text. Each feature listed is one a customer can reach in the code.
-3. **Old write-ups:** `vsbitefood.md` and `veesbit.md` are removed.
-4. **MDCS:** tests cover both a private and a public repo. Its "Read more" window opens on the built site.
+1. **Pages:** all ten windows open at 390 and 1440 px, and every picture loads.
+2. **Order:** `publicReadme.test.ts` checks that GitHub isn't asked when a write-up exists.
+3. **No developer talk:** `writeUps.test.ts`.
+4. **Phones:** titles stay on one line at 390 px, and links are underlined.
+5. **Names:** taken from the Bookwave sign-in page and the VS Bites logo.
 
-No sideways scrolling or console errors at 320, 390, 768, 1024, 1440 and 1920 px. Sizes and links are in [site-report.md](site-report.md).
+Sizes and links are in [site-report.md](site-report.md).

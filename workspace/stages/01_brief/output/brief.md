@@ -1,16 +1,16 @@
 status: approved
 
-# Keep MDCS on the site, add EventSync and correct V's Bites
+# Visitor pages for every project
 
 - **Lane:** content
-- **Why:** the owner worked on EventSync and wants it shown, and asked for the food app's details to be checked and corrected.
+- **Why:** "Read more" on RINAMAS has good pictures and speaks to customers. The other projects showed developer notes. The owner wants them all to match, without details visitors don't need.
 
 ## Changes
-1. Show EventSync with a picture, one line, a live link and a write-up. Proof: a browser run.
-2. Use the food app's own name, V's Bites, and describe what it really does. Proof: its code.
-3. Remove two write-ups for food app repos that visitors can't open. Proof: the files are gone.
-4. Keep MDCS on the site while its repo is private, and link to its code only while the repo is public. Proof: tests.
+1. Give all ten projects a short page with pictures. Proof: a test, and every window opened in a browser.
+2. Show these pages before any GitHub README. Proof: a test.
+3. Keep setup steps, settings, admin pages and work status out of them. Proof: a test.
+4. Make the window easy to read on phones. Proof: screenshots.
+5. Match two names to their logos: Bookwave (was inkwave) and VS Bites. Proof: the products' own screens and logo.
 
 ## Not changing
-- No code link for EventSync. Its repo is private.
-- The food app's README is corrected in its own repo.
+- No pictures from behind a login. They could show customers' details.

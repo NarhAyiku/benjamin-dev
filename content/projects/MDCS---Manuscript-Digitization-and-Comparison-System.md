@@ -1,29 +1,25 @@
-# MDCS Manuscript Digitization
-> Turns photos of old Ghanaian books into text you can edit.
+![MDCS home page: Turn photographs of old pages into text you can trust](/shots/mdcs.webp)
 
-## Overview
+# Old pages, readable again
 
-MDCS stands for Manuscript Digitization and Comparison System. You photograph the pages of a manuscript or a printed book, and an AI vision model reads them. You check the text beside each photo, then download the result.
+Many Ghanaian books and manuscripts exist only on fragile paper. MDCS (Manuscript Digitization and Comparison System) turns photos of those pages into text you can edit, search and share.
 
-It has two parts:
+## Preserve a manuscript
 
-- **Manuscript Workspace:** read handwritten pages, correct them, and compare them with a published edition.
-- **E-Book Studio:** photograph a printed book and get back a formatted Word or PDF copy.
+![Manuscript Workspace: preserve and compare a manuscript](/projects/mdcs/manuscripts.webp)
 
-## Key Features
+AI reads each handwritten page. You check the text beside the photo, then compare it with the published edition.
 
-- **Ghanaian languages:** Asante Twi, Fante, Ewe, Ga, Dagbani, Nzema and more. Letters such as Ɔ, Ɛ and Ŋ are kept, not turned into English ones.
-- **You have the last word:** suggested repairs for torn or missing text stay out of the final copy until you accept them.
-- **No guesses saved:** if a reading fails, the page is left unread.
-- **Page order check:** finds pages that are out of order and loose sheets that belong elsewhere in the book.
+## Rebuild a printed book
 
-## Tech Stack
+![E-Book Studio: turn a printed book into an e-book](/projects/mdcs/books.webp)
 
-- **App:** Python and Streamlit
-- **Page reading:** OpenAI, with Claude and Gemini as backups
-- **Images and documents:** OpenCV, Pillow, python-docx and ReportLab
-- **Sign-in and cloud reading:** Supabase, Postgres, S3-compatible storage and Modal
+Photograph a book from front to back and get a Word or PDF copy, with its pages in order.
 
-## Status
+## It speaks the language
 
-The hosted version is offline for now.
+![MDCS on a phone](/projects/mdcs/phones.webp)
+
+MDCS works with Twi, Fante, Ewe, Ga, Dagbani and more, and keeps letters such as Ɔ, Ɛ and Ŋ.
+
+**Built with** Python, Streamlit and AI vision models.
