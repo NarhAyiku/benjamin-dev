@@ -25,13 +25,20 @@ interface NavButtonProps {
   section: Section;
   active: boolean;
   onSelect: (section: Section) => void;
+  className?: string;
 }
 
-function NavButton({ label, section, active, onSelect }: NavButtonProps) {
+function NavButton({
+  label,
+  section,
+  active,
+  onSelect,
+  className = "",
+}: NavButtonProps) {
   return (
     <button
       onClick={() => onSelect(section)}
-      className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+      className={`px-1.5 sm:px-3 py-1.5 rounded-md text-[13px] sm:text-sm font-medium transition-colors ${className} ${
         active ? "text-primary" : "text-muted-foreground hover:text-foreground"
       }`}
     >
@@ -63,13 +70,15 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
           <button
             onClick={() => setCurrentSection("home")}
-            className="font-bold text-lg tracking-tight"
+            className="font-bold text-base sm:text-lg tracking-tight"
           >
             <span className="gradient-text">Benjamin.dev</span>
           </button>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center sm:gap-1">
+            {/* The logo already goes home, so phones drop this button. */}
             <NavButton
+              className="hidden sm:block"
               label="Home"
               section="home"
               active={currentSection === "home"}
