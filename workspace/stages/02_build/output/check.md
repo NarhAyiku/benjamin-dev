@@ -1,12 +1,13 @@
 pass
 
-# Keep MDCS on the site, add EventSync and correct V's Bites
+# Moving portrait and project carousel
 
 done-or-ask: `done` (reserved: no, scripts: yes, evidence: yes)
 
-1. **EventSync:** the card, live link and write-up work on the built site. The write-up follows the live site, and the owner stated they worked on it.
-2. **V's Bites:** the name comes from the app's welcome text. Each feature listed is one a customer can reach in the code.
-3. **Old write-ups:** `vsbitefood.md` and `veesbit.md` are removed.
-4. **MDCS:** tests cover both a private and a public repo. Its "Read more" window opens on the built site.
+1. **Portrait:** 300 x 288 dots in four greys. Compared side by side with the photo.
+2. **Movement:** dots spring back in about half a second, at about 60 frames per second. Covered by `portraitDots.test.ts` and `dust.test.ts`.
+3. **Steady light:** the area beside him stayed between 8.10 and 8.14 out of 255 for 6 seconds.
+4. **Carousel:** all seven projects show. Autoplay, drag, arrows, clicking a neighbour, hover and pause work.
+5. **Layout:** no sideways scrolling or errors at 320, 390, 768, 1024 and 1440 px. Everything stays still with reduced motion.
 
-No sideways scrolling or console errors at 320, 390, 768, 1024, 1440 and 1920 px. Sizes and links are in [site-report.md](site-report.md).
+Sizes and links are in [site-report.md](site-report.md).

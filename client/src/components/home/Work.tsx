@@ -1,6 +1,8 @@
 import { lazy, Suspense, useState } from "react";
 import { GITHUB_URL } from "./owner";
+import ProjectCarousel from "./ProjectCarousel";
 import type { Project } from "./projectDetails";
+import ProjectLinks from "./ProjectLinks";
 
 // The markdown renderer is large, so load it only when a README is opened.
 const ProjectReadmeDialog = lazy(
@@ -8,75 +10,6 @@ const ProjectReadmeDialog = lazy(
 );
 
 const LEAD = "rinamas";
-
-interface ProjectProps {
-  project: Project;
-  onReadme: (project: Project) => void;
-}
-
-function ProjectLinks({ project, onReadme }: ProjectProps) {
-  return (
-    <div className="project-links">
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open the ${project.title} site`}
-        >
-          Open the site
-        </a>
-      )}
-      {project.url && (
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Code for ${project.title}`}
-        >
-          Code
-        </a>
-      )}
-      <button
-        type="button"
-        aria-label={`Read more about ${project.title}`}
-        onClick={() => onReadme(project)}
-      >
-        Read more
-      </button>
-    </div>
-  );
-}
-
-function ShownProject({ project, onReadme }: ProjectProps) {
-  return (
-    <article className="shown">
-      {/* A bigger target for the mouse. The text link below does the same job. */}
-      <a
-        className="shown-image"
-        href={project.liveUrl ?? project.url ?? undefined}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={-1}
-        aria-hidden="true"
-      >
-        <img
-          src={project.shot}
-          alt=""
-          width={1280}
-          height={800}
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
-      <div>
-        <h3>{project.title}</h3>
-        <p>{project.line}</p>
-        <ProjectLinks project={project} onReadme={onReadme} />
-      </div>
-    </article>
-  );
-}
 
 interface WorkSummaryProps {
   projects: readonly Project[];
@@ -119,26 +52,20 @@ export default function Work({ projects, isLoading }: WorkSummaryProps) {
         <WorkSummary projects={projects} isLoading={isLoading} />
       </header>
 
-      <div className="work-grid">
-        {shown.map(project => (
-          <ShownProject
-            key={project.id}
-            project={project}
-            onReadme={setReadme}
-          />
-        ))}
-        {listed.length > 0 && (
-          <ul className="listed">
-            {listed.map(project => (
-              <li key={project.id}>
-                <h3>{project.title}</h3>
-                <p>{project.line}</p>
-                <ProjectLinks project={project} onReadme={setReadme} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      {shown.length > 0 && (
+        <ProjectCarousel projects={shown} onReadme={setReadme} />
+      )}
+      {listed.length > 0 && (
+        <ul className="listed">
+          {listed.map(project => (
+            <li key={project.id}>
+              <h3>{project.title}</h3>
+              <p>{project.line}</p>
+              <ProjectLinks project={project} onReadme={setReadme} />
+            </li>
+          ))}
+        </ul>
+      )}
 
       {readme && (
         <Suspense fallback={null}>
