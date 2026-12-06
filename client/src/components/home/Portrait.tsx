@@ -1,14 +1,37 @@
+import { useEffect, useRef, useState } from "react";
+import { animateDust } from "./animateDust";
+import { animatePortrait } from "./animatePortrait";
 import "./portrait.css";
 
-/** Dithered in the Select26 style by scripts/generate-portrait.py. */
+/** Benjamin in dots, with dust drifting behind him. */
 export default function Portrait() {
+  const dust = useRef<HTMLCanvasElement>(null);
+  const picture = useRef<HTMLImageElement>(null);
+  const cover = useRef<HTMLCanvasElement>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => (dust.current ? animateDust(dust.current) : undefined), []);
+  useEffect(() => {
+    // A cached picture can finish loading before React starts listening.
+    if (picture.current?.complete) setIsLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (!isLoaded || !cover.current || !picture.current) return;
+    return animatePortrait(cover.current, picture.current);
+  }, [isLoaded]);
+
   return (
-    <img
-      className="portrait"
-      src="/portrait.png"
-      alt="Portrait of Benjamin Narh, in black and white dots"
-      width={144}
-      height={192}
-    />
+    <div className="portrait">
+      <canvas ref={dust} className="portrait-dust" aria-hidden="true" />
+      <img
+        ref={picture}
+        src="/portrait.png"
+        alt="Portrait of Benjamin Narh, in black and white dots"
+        width={300}
+        height={288}
+        onLoad={() => setIsLoaded(true)}
+      />
+      <canvas ref={cover} className="portrait-cover" aria-hidden="true" />
+    </div>
   );
 }
