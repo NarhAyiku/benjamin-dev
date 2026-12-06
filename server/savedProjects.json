@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1434901454,
+    "name": "rinamas",
+    "description": "Heavy-machine hire, haulage and operators across Ghana. Website and dispatch desk for RINAMAS Equipment & Trading Enterprise, Accra.",
+    "url": "https://github.com/NarhAyiku/rinamas",
+    "language": "TypeScript",
+    "stars": 0,
+    "updatedAt": "2026-11-05T14:08:43Z",
+    "topics": [
+      "accra",
+      "construction",
+      "equipment-hire",
+      "ghana",
+      "heavy-equipment",
+      "jcb",
+      "nextjs",
+      "prisma"
+    ],
+    "homepage": "https://rinamas.com"
+  },
+  {
+    "id": 1429872893,
+    "name": "Medusa_Store",
+    "description": "Standalone Medusa v2 store service extracted from the Eagles & Eaglets platform (multi-tenant identity bridge, Paystack, order events)",
+    "url": "https://github.com/NarhAyiku/Medusa_Store",
+    "language": "TypeScript",
+    "stars": 1,
+    "updatedAt": "2026-10-23T18:01:55Z",
+    "topics": [],
+    "homepage": null
+  },
+  {
+    "id": 1282941595,
+    "name": "drillcorpresources",
+    "description": null,
+    "url": "https://github.com/NarhAyiku/drillcorpresources",
+    "language": "Astro",
+    "stars": 0,
+    "updatedAt": "2026-07-27T08:36:34Z",
+    "topics": [],
+    "homepage": "https://drillcorpresources.vercel.app"
+  },
+  {
+    "id": 1297631867,
+    "name": "NarhAyiku",
+    "description": null,
+    "url": "https://github.com/NarhAyiku/NarhAyiku",
+    "language": null,
+    "stars": 0,
+    "updatedAt": "2026-07-11T17:40:25Z",
+    "topics": [],
+    "homepage": null
+  },
+  {
+    "id": 980130465,
+    "name": "V-S-Bites-foodappp",
+    "description": "Cross-platform food ordering app built with Flutter, Firebase Auth, Cloud Firestore, and Stripe payments. Browse local & continental menus, build a cart, and track delivery — single codebase shipping to iOS, Android, Web & desktop.",
+    "url": "https://github.com/NarhAyiku/V-S-Bites-foodappp",
+    "language": "Dart",
+    "stars": 1,
+    "updatedAt": "2026-04-29T07:06:59Z",
+    "topics": [
+      "cross-platform",
+      "dart",
+      "firebase",
+      "flutter",
+      "food-delivery",
+      "stripe"
+    ],
+    "homepage": null
+  },
+  {
+    "id": 1208161376,
+    "name": "benjamin-dev",
+    "description": "Personal dev portfolio — nadhir.dev-style dark theme with lavender accent, built on React + Vite + tRPC + Express, auto-syncing projects from GitHub.",
+    "url": "https://github.com/NarhAyiku/benjamin-dev",
+    "language": "TypeScript",
+    "stars": 0,
+    "updatedAt": "2026-04-11T23:51:39Z",
+    "topics": [],
+    "homepage": "https://benjamin-dev-pink.vercel.app"
+  },
+  {
+    "id": 768099344,
+    "name": "CLOUD-COMPUTING",
+    "description": null,
+    "url": "https://github.com/NarhAyiku/CLOUD-COMPUTING",
+    "language": "Python",
+    "stars": 0,
+    "updatedAt": "2024-03-06T14:13:49Z",
+    "topics": [],
+    "homepage": null
+  },
+  {
+    "id": 618941946,
+    "name": "alx-zero_day",
+    "description": "I'm now a ALX Student, this is my first repository as a full-stack engineer",
+    "url": "https://github.com/NarhAyiku/alx-zero_day",
+    "language": "Shell",
+    "stars": 0,
+    "updatedAt": "2023-04-03T23:29:24Z",
+    "topics": [],
+    "homepage": null
+  },
+  {
+    "id": 619226811,
+    "name": "alx-system_engineering-devops",
+    "description": null,
+    "url": "https://github.com/NarhAyiku/alx-system_engineering-devops",
+    "language": "Shell",
+    "stars": 0,
+    "updatedAt": "2023-03-26T16:56:07Z",
+    "topics": [],
+    "homepage": null
+  },
+  {
+    "id": 615042278,
+    "name": "alx-low_level_programming",
+    "description": null,
+    "url": "https://github.com/NarhAyiku/alx-low_level_programming",
+    "language": "C",
+    "stars": 0,
+    "updatedAt": "2023-03-21T05:01:00Z",
+    "topics": [],
+    "homepage": null
+  }
+]

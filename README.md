@@ -1,18 +1,17 @@
 # benjamin-dev
 
-Personal developer portfolio for **Ayiku Narh** (BlAcQW) — a terminal-themed, dark-mode site that auto-syncs projects from GitHub and renders each README on demand.
+Personal developer portfolio for **Ayiku Narh** (BlAcQW) — an ASCII portrait and a working command line, with projects synced from GitHub.
 
 **Live**: [benjamin-dev-pink.vercel.app](https://benjamin-dev-pink.vercel.app)
 **Repo**: [NarhAyiku/benjamin-dev](https://github.com/NarhAyiku/benjamin-dev)
 
 ## Overview
 
-A single-page portfolio built as a fullstack TypeScript app. The frontend is a Vite + React SPA with a retro terminal window aesthetic (lavender accent on a dark charcoal base). The backend is an Express + tRPC server that:
+A single-page portfolio built as a fullstack TypeScript app. The frontend is a Vite + React SPA: one page with an ASCII portrait, a command line, and sections at `/work`, `/about` and `/contact`. The backend is an Express + tRPC server that:
 
 - Pulls all public repos from GitHub (`NarhAyiku`) on every visit
 - Merges them with a hand-curated list of **featured projects** that live under different orgs
 - Lazy-fetches each project's README from the GitHub API, falls back to a DB cache, and finally to local markdown under [`content/projects/`](content/projects)
-- Generates live screenshots for deployed projects via Microlink so every card has a real preview instead of a generic placeholder
 
 The same Express app runs three ways:
 
@@ -24,7 +23,7 @@ The same Express app runs three ways:
 
 - **Frontend**: React 19, Vite, Tailwind, shadcn/ui, Lucide icons
 - **Backend**: Express, tRPC, Zod, Drizzle ORM (MySQL)
-- **Data**: GitHub REST API for repos + READMEs, Microlink API for live screenshots
+- **Data**: GitHub REST API for repos + READMEs
 - **Build**: esbuild (server bundle), Vite (client bundle)
 - **Deploy**: Vercel serverless (function + edge static)
 - **Language**: TypeScript end-to-end, shared types between server and client
@@ -34,8 +33,8 @@ The same Express app runs three ways:
 - **Auto-synced projects** — every page visit fetches live GitHub data with a DB fallback; no manual redeploy needed when you ship a new repo
 - **Featured projects registry** — curated projects from other orgs (e.g. Ikieguy-Softwaree) are prepended to the list with a "Featured" badge and their own live links
 - **README modal** — click any card to read the project's full README in-place, rendered from GitHub with a cached fallback
-- **Live screenshots** — Microlink generates per-project site previews on the card, so deployed projects get a real screenshot and non-deployed ones get a stable generative placeholder
-- **ASCII self-portrait** — rendered into the terminal window header via a Python/ImageMagick pipeline under [`scripts/`](scripts)
+- **Project screenshots** — kept in `client/public/work`, with no third-party screenshot service
+- **ASCII self-portrait** — real text, coloured by a 6 KB image; rebuild it with `scripts/generate-portrait.py`
 - **liveUrl overrides** — projects whose GitHub `homepage` field isn't set can still advertise a deployed site via [`server/featuredProjects.ts`](server/featuredProjects.ts)
 
 ## Quick Start
@@ -70,8 +69,8 @@ Optional env vars:
 ```
 api/                      Vercel serverless entrypoint (re-exports createApp)
 client/                   Vite + React SPA
-  src/components/sections About, Projects, Contact
-  src/components          TerminalWindow, ProjectReadmeDialog, ui/*
+  src/components/home     Portrait, command line, work list, about, contact
+  src/components          ProjectReadmeDialog, ui/*
   src/pages               Home
 server/                   Express + tRPC backend
   _core/index.ts          createApp factory shared by dev/prod/serverless
@@ -82,7 +81,7 @@ server/                   Express + tRPC backend
   db.ts                   Drizzle ORM + README cache
 shared/                   Types and constants shared by client and server
 content/projects/         Local README fallbacks (one per repo name)
-scripts/                  ASCII portrait generation tooling
+scripts/                  ASCII portrait generator, saved project list
 workspace/                How changes get made: stages, decisions, checks (start at AGENTS.md)
 ```
 
