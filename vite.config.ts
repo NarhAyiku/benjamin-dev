@@ -150,7 +150,17 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
+// Editor tooling. Never ship it: the Manus runtime alone adds ~350 KB of HTML.
+const devPlugins =
+  process.env.NODE_ENV === "development"
+    ? [
+        jsxLocPlugin(),
+        vitePluginManusRuntime(),
+        vitePluginManusDebugCollector(),
+      ]
+    : [];
+
+const plugins = [react(), tailwindcss(), ...devPlugins];
 
 export default defineConfig({
   plugins,

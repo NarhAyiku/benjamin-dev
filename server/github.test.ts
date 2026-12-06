@@ -21,6 +21,7 @@ describe("GitHub API Integration", () => {
           stargazers_count: 10,
           updated_at: "2026-03-27T00:00:00Z",
           topics: ["test", "github"],
+          homepage: "https://example.com",
         },
       ];
 
@@ -38,6 +39,7 @@ describe("GitHub API Integration", () => {
         stars: 10,
         updatedAt: "2026-03-27T00:00:00Z",
         topics: ["test", "github"],
+        homepage: "https://example.com",
       });
     });
 
@@ -95,6 +97,7 @@ describe("GitHub API Integration", () => {
         stars: 10,
         updatedAt: "2026-03-27T00:00:00Z",
         topics: ["test"],
+        homepage: null,
       });
     });
 
