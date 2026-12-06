@@ -15,7 +15,7 @@ status: open
 - Refresh the pictures with `python3 scripts/capture-projects.py`.
 
 ## Test plan
-- [x] Types, 80 tests and the production build pass
+- [x] Types, 89 tests and the production build pass
 - [x] `pnpm check:site` passes, including every project link
 - [x] All ten windows opened on phone and desktop sizes
 - [ ] Confirm the names "Bookwave" and "VS Bites"

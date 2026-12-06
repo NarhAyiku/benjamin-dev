@@ -34,7 +34,8 @@ The same Express app runs three ways:
 - **Featured projects registry** — curated projects from other orgs (e.g. Ikieguy-Softwaree) are prepended to the list with a "Featured" badge and their own live links
 - **Project pages** — "Read more" opens a write-up made for visitors. Refresh its pictures with `python3 scripts/capture-projects.py`
 - **Project screenshots** — stored in [`client/public/shots/`](client/public/shots) and matched to repos in `projectDetails.ts`
-- **Dithered portrait** — four greys in a dot grid, 3 KB; rebuild it with `python3 scripts/generate-portrait.py PHOTO`
+- **Dithered portrait** — four greys in fine dots that scatter under the cursor; rebuild it with `python3 scripts/generate-portrait.py PHOTO`
+- **Project carousel** — drag, swipe, arrows or autoplay; any project with a `shot` in `projectDetails.ts` becomes a slide
 - **liveUrl overrides** — projects whose GitHub `homepage` field isn't set can still advertise a deployed site via [`server/featuredProjects.ts`](server/featuredProjects.ts)
 
 ## Quick Start
