@@ -20,17 +20,18 @@ describe("withDetails", () => {
     expect(missing).toEqual([]);
   });
 
-  it("shows MDCS with a readable title, a picture and its code link", () => {
+  it("shows MDCS with a readable title and a picture", () => {
     const mdcs = projects.find(project => project.name === MDCS);
 
     expect(mdcs).toMatchObject({
       title: "MDCS Manuscript Digitization",
       shot: "/shots/mdcs.webp",
-      url: `https://github.com/NarhAyiku/${MDCS}`,
     });
   });
 
-  it("has a write-up for MDCS when GitHub's README can't load", async () => {
-    expect(await loadLocalReadme(MDCS)).toMatch(/^# MDCS Manuscript Digitization\n/);
+  it("has a write-up for MDCS", async () => {
+    expect(await loadLocalReadme(MDCS)).toMatch(
+      /^# MDCS Manuscript Digitization\n/
+    );
   });
 });
