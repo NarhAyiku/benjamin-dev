@@ -1,15 +1,15 @@
 status: approved
 
-# Black and white site with a dithered portrait
+# Add MDCS to the projects
 
-- **Lane:** redesign
-- **Why:** the owner didn't like the first two redesigns. They want a Select26-style portrait and no ASCII styling anywhere else. Benjamin then chose black and white, with no glow or lavender.
+- **Lane:** content
+- **Why:** MDCS went public on 2026-12-06 and appeared on the site under its long repo name. The owner wants it shown properly.
 
 ## Changes
-1. Dither Benjamin's new photo the way Select26 does: four tones and a dot grid. Proof: screenshots.
-2. Make the site black and white. Proof: no colour left in the page styles.
-3. Show projects in a strict grid, in full colour. Proof: screenshots at five widths.
-4. Remove the old photo, which showed other people. Proof: `pic.jpeg` is gone.
+1. Show MDCS with a short title, one line and a picture. Proof: a test and screenshots.
+2. Add a write-up for when GitHub's README can't load. Proof: a test.
+3. Use short titles in the "Read more" window. Proof: a browser run.
+4. Fill the gap a fifth picture leaves in the grid. Proof: screenshots.
 
 ## Not changing
-- Project feed, hidden repos and contact details.
+- No live link. Render has suspended `mdcs.onrender.com`, and the owner said to work without it (2026-12-06).

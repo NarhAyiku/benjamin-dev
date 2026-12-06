@@ -223,6 +223,11 @@
   grid-column: 1 / -1;
 }
 
+/* An odd number of pictures leaves a gap. The list fills it. */
+.shown:nth-child(odd) + .listed {
+  grid-column: auto;
+}
+
 .shown-image {
   display: block;
   overflow: hidden;
