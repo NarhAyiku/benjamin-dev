@@ -156,9 +156,15 @@
     animation: carousel-fill 5s linear both;
   }
 
-  .carousel:is(.is-paused, :has(:focus-visible)) .carousel-bars span,
-  .carousel-viewport:hover + .carousel-controls .carousel-bars span {
+  .carousel:is(.is-paused, :has(:focus-visible)) .carousel-bars span {
     animation-play-state: paused;
+  }
+
+  /* Mouse only: on phones a tap counts as hovering and would stop it for good. */
+  @media (hover: hover) {
+    .carousel-viewport:hover + .carousel-controls .carousel-bars span {
+      animation-play-state: paused;
+    }
   }
 
   @keyframes slide-text-in {

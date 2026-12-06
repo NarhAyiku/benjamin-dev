@@ -1,3 +1,4 @@
+import { watchCursor, type Point } from "./cursor";
 import { createDust, placeMote, type Pointer } from "./dust";
 
 const MOTES = 240;
@@ -49,10 +50,14 @@ export function animateDust(canvas: HTMLCanvasElement): () => void {
     if (still.matches) draw(0);
     else if (isVisible) frame = requestAnimationFrame(tick);
   };
-  const follow = (event: PointerEvent) => {
+  const follow = (point: Point | null) => {
+    if (!point) {
+      target = { ...target, strength: 0 };
+      return;
+    }
     const box = canvas.getBoundingClientRect();
-    const x = (event.clientX - box.left) / box.width;
-    const y = (event.clientY - box.top) / box.height;
+    const x = (point.clientX - box.left) / box.width;
+    const y = (point.clientY - box.top) / box.height;
     const isOver = x > 0 && y > 0 && x < 1 && y < 1;
     target = isOver ? { x, y, strength: 1 } : { ...target, strength: 0 };
   };
@@ -65,12 +70,12 @@ export function animateDust(canvas: HTMLCanvasElement): () => void {
   visibility.observe(canvas);
   resize.observe(canvas);
   still.addEventListener("change", update);
-  window.addEventListener("pointermove", follow);
+  const stopWatching = watchCursor(follow);
   return () => {
     cancelAnimationFrame(frame);
     visibility.disconnect();
     resize.disconnect();
     still.removeEventListener("change", update);
-    window.removeEventListener("pointermove", follow);
+    stopWatching();
   };
 }

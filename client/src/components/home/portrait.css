@@ -8,6 +8,13 @@
   position: relative;
   width: calc(300 * var(--dot));
   aspect-ratio: 300 / 288;
+  user-select: none;
+}
+
+/* Holding a finger on him moves the dots, instead of opening a save menu. */
+.portrait * {
+  pointer-events: none;
+  -webkit-touch-callout: none;
 }
 
 .portrait :is(canvas, img) {
