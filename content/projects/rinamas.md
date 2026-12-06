@@ -1,22 +1,30 @@
-![RINAMAS home page with a JCB and the machines for hire](/shots/rinamas.webp)
+<div align="center">
 
-# Heavy machines, ready to work
+<img src="/projects/rinamas/badge.webp" alt="RINAMAS Equipment & Trading Enterprise logo" width="96">
 
-RINAMAS hires out heavy machines across Ghana, with or without an operator. I built its website and the system its team uses to run each hire.
+# RINAMAS Equipment & Trading Enterprise
 
-[**rinamas.com**](https://rinamas.com) · [WhatsApp 024 351 8749](https://wa.me/233243518749) · [Request a quote](https://rinamas.com/#quote)
+**Heavy-machine hire, haulage and operators across Ghana. JCB first.**
 
-## What you can hire
+[**rinamas.com**](https://rinamas.com) &nbsp;·&nbsp; [WhatsApp 024 351 8749](https://wa.me/233243518749) &nbsp;·&nbsp; [Request a quote](https://rinamas.com/#quote)
 
-![Excavators, payloaders, bulldozers, cranes, tippers and more](/projects/rinamas/machines.webp)
+<br>
 
-Excavators, loaders, bulldozers, graders, rollers, cranes, piling rigs, tipper trucks and a 60-tonne low bed. Hire by the day, week or month, delivered to your site.
+<img src="/shots/rinamas.webp" alt="RINAMAS home page with a JCB and the machines for hire" width="100%">
 
-![Size and specifications for each machine](/projects/rinamas/fleet.webp)
+</div>
+
+## What RINAMAS hires out
+
+<img src="/projects/rinamas/machines.webp" alt="Excavators, payloaders, bulldozers, cranes, tippers and more" width="100%">
+
+Excavators, loaders, bulldozers, graders, rollers, cranes, piling rigs, tipper trucks and a 60-tonne low bed. Hire by the day, week or month, with or without an operator, delivered to your site.
+
+<img src="/projects/rinamas/fleet.webp" alt="Size and specifications for each machine" width="100%">
 
 ## Built for the phone in your pocket
 
-![The home page, machine picker and quote form on a phone](/projects/rinamas/phones.webp)
+<img src="/projects/rinamas/phones.webp" alt="The home page, machine picker and quote form on a phone" width="100%">
 
 Pick a machine, choose your dates and send a request in under a minute. You get a reference number and a page that tracks your hire.
 

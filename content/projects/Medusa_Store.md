@@ -1,8 +1,20 @@
-![Shopper places an order, Paystack takes payment, the shop is told, hourly check for missed orders](/projects/medusa-store/steps.webp)
+<div align="center">
 
-# The engine behind an online shop
+<img src="/projects/medusa-store/badge.webp" alt="Medusa Store logo" width="96">
 
-Medusa Store handles the part of a shop that customers never see: products, orders and payments. It's made for Ghana, with prices in cedis and payments through Paystack.
+# Medusa Store
+
+**The engine behind an online shop, made for Ghana.**
+
+<br>
+
+<img src="/projects/medusa-store/steps.webp" alt="Shopper places an order, Paystack takes payment, the shop is told, hourly check for missed orders" width="100%">
+
+</div>
+
+## The part customers never see
+
+Medusa Store looks after products, orders and payments, with prices in cedis and payments through Paystack.
 
 - **One engine, many shops.** Several websites can use it, each with its own customers.
 - **One sign-in.** Shoppers use the account they already have on the website.

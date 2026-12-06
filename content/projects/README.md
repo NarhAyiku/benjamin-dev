@@ -5,7 +5,8 @@ its GitHub repo. A project without a file shows its public GitHub README.
 
 ## Write for visitors
 
-- Start with a picture, then say what the project does for people.
+- Open like the others: logo, full name, tagline, links, then a big picture.
+- Say what the project does for people.
 - Keep it short: what it is, how it works, what it's built with.
 - Leave out setup steps, settings, admin pages, task lists and work status.
 - Only claim what the project does today.

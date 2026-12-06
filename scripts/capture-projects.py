@@ -66,23 +66,36 @@ SITES = {
     },
 }
 
-# Four short steps for apps without public screens.
+# Four short steps for apps without public screens, in each brand's colours:
+# background, lines, numbers, text.
 STEPS = {
-    "bookwave": ["Pick a book", "Choose a voice", "Listen anywhere", "Ask the book questions"],
-    "loadpro": ["Upload your contacts", "Set up an AI caller", "Start the campaign", "Read every call"],
-    "vs-bites": ["Pick a dish", "Choose add-ons", "Pay cash or card", "See your orders"],
-    "medusa-store": ["Shopper places an order", "Paystack takes payment", "The shop is told", "Hourly check for missed orders"],
+    "bookwave": (
+        ("#0f1a2e", "#2b3a57", "#f28c28", "#f7f1e8"),
+        ["Pick a book", "Choose a voice", "Listen anywhere", "Ask the book questions"],
+    ),
+    "loadpro": (
+        ("#0a1633", "#24376b", "#5b8def", "#ffffff"),
+        ["Upload your contacts", "Set up an AI caller", "Start the campaign", "Read every call"],
+    ),
+    "vs-bites": (
+        ("#ece1cb", "#cdbb98", "#4c7a1f", "#55331a"),
+        ["Pick a dish", "Choose add-ons", "Pay cash or card", "See your orders"],
+    ),
+    "medusa-store": (
+        ("#fafafa", "#d4d4d4", "#6b6b6b", "#0d0d0d"),
+        ["Shopper places an order", "Paystack takes payment", "The shop is told", "Hourly check for missed orders"],
+    ),
 }
 
 STEPS_PAGE = """<style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap');
 * { box-sizing: border-box; margin: 0 }
-body { width: 900px; background: #0d0d0d; color: #fafafa; font-family: Inter, sans-serif }
-ol { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #2c2c2c; list-style: none; padding: 0 }
-li { height: 250px; padding: 36px; background: #0d0d0d; display: flex; flex-direction: column; justify-content: space-between }
-b { font-size: 34px; font-weight: 500; color: #8f8f8f }
+body { width: 900px; background: %(back)s; color: %(text)s; font-family: Inter, sans-serif }
+ol { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: %(line)s; list-style: none; padding: 0 }
+li { height: 250px; padding: 36px; background: %(back)s; display: flex; flex-direction: column; justify-content: space-between }
+b { font-size: 34px; font-weight: 600; color: %(number)s }
 span { font-size: 46px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em }
-</style><ol>%s</ol>"""
+</style><ol>%(items)s</ol>"""
 
 
 def save(image: Image.Image, project: str, name: str) -> None:
@@ -146,14 +159,15 @@ def main(only: list[str]) -> None:
             ).new_page()
             shots = [shoot(phone, base + path, None, dismiss) for path in site["phones"]]
             save(side_by_side(shots), project, "phones")
-        for project, steps in STEPS.items():
+        for project, (colours, steps) in STEPS.items():
             if only and project not in only:
                 continue
             page = browser.new_context(
                 viewport={"width": 900, "height": 502}, device_scale_factor=WIDTH / 900
             ).new_page()
             items = "".join(f"<li><b>{n}</b><span>{s}</span></li>" for n, s in enumerate(steps, 1))
-            page.set_content(STEPS_PAGE % items, wait_until="networkidle")
+            style = dict(zip(("back", "line", "number", "text"), colours), items=items)
+            page.set_content(STEPS_PAGE % style, wait_until="networkidle")
             save(Image.open(io.BytesIO(page.screenshot())), project, "steps")
         browser.close()
 
