@@ -6,6 +6,7 @@
   --line: hsl(0 0% 17%);
   font-size: 17px;
   line-height: 1.6;
+  overflow-x: clip; /* The dots and the carousel reach past the edges. */
 }
 
 .home main,
@@ -93,6 +94,7 @@
 /* ---- Hero ---- */
 
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 40px;
@@ -103,7 +105,7 @@
 .hero h1 {
   width: max-content;
   max-width: 100%;
-  font-size: clamp(34px, 4.9vw, 74px);
+  font-size: clamp(30px, 4.3vw, 64px);
   font-weight: 800;
 }
 
@@ -181,14 +183,6 @@
   html {
     scroll-behavior: smooth;
   }
-
-  .shown-image img {
-    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .shown-image:hover img {
-    transform: scale(1.025);
-  }
 }
 
 /* ---- Work ---- */
@@ -212,44 +206,6 @@
   text-decoration: underline;
 }
 
-/* A strict grid, like the Select26 speakers. */
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 4.6vw, 64px) clamp(20px, 2.4vw, 32px);
-}
-
-.listed {
-  grid-column: 1 / -1;
-}
-
-/* An odd number of pictures leaves a gap. The list fills it. */
-.shown:nth-child(odd) + .listed {
-  grid-column: auto;
-}
-
-.shown-image {
-  display: block;
-  overflow: hidden;
-  border-radius: 14px;
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.shown-image img {
-  width: 100%;
-  height: auto;
-}
-
-.shown > div {
-  padding-top: 20px;
-}
-
-.shown h3 {
-  font-size: clamp(24px, 2.3vw, 32px);
-  font-weight: 600;
-}
-
-.shown p,
 .listed p {
   margin-top: 8px;
   color: var(--muted-foreground);
@@ -278,6 +234,7 @@
 }
 
 .listed {
+  margin-top: clamp(40px, 5vw, 72px);
   border-top: 1px solid var(--line);
 }
 
@@ -399,10 +356,6 @@
 
   .hero-actions {
     margin-top: 24px;
-  }
-
-  .work-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   #about {

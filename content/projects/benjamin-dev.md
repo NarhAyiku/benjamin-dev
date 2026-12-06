@@ -6,7 +6,7 @@ I built this site to show my work quickly and stay out of the way. Everything is
 
 ## A portrait made of dots
 
-My photo is redrawn as a grid of small dots in shades of grey.
+My photo is redrawn as thousands of small dots. Move your cursor over it and they scatter like sand, then spring back.
 
 ## Easy to read on a phone
 
