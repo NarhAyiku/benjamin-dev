@@ -22,7 +22,7 @@ The same Express app runs three ways:
 
 ## Tech Stack
 
-- **Frontend**: React 18, Vite, Tailwind, shadcn/ui, Framer Motion, Lucide icons
+- **Frontend**: React 19, Vite, Tailwind, shadcn/ui, Lucide icons
 - **Backend**: Express, tRPC, Zod, Drizzle ORM (MySQL)
 - **Data**: GitHub REST API for repos + READMEs, Microlink API for live screenshots
 - **Build**: esbuild (server bundle), Vite (client bundle)
@@ -49,6 +49,9 @@ pnpm dev
 
 # typecheck
 pnpm check
+
+# after a build: metadata, page weight and every project link
+pnpm check:site
 
 # prod build (two bundles: dist/index.js for node, dist/vercel.js for serverless)
 pnpm build
@@ -80,6 +83,7 @@ server/                   Express + tRPC backend
 shared/                   Types and constants shared by client and server
 content/projects/         Local README fallbacks (one per repo name)
 scripts/                  ASCII portrait generation tooling
+workspace/                How changes get made: stages, decisions, checks (start at AGENTS.md)
 ```
 
 ## Deploy Notes
