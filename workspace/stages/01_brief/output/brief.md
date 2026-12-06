@@ -12,6 +12,7 @@ status: approved
 4. Keep the grid free of gaps when the number of pictures is odd. Proof: screenshots.
 5. List a featured project once, even if its repo becomes public. Proof: a test.
 6. Include the README change from #7. Proof: its tests.
+7. Give MDCS a name visitors can understand, and describe GENGLOBAL with its official name and its own tagline. Proof: a test and screenshots.
 
 ## Not changing
 - No live link for MDCS. Render has suspended `mdcs.onrender.com`, and the owner said to work without it (2026-12-06).

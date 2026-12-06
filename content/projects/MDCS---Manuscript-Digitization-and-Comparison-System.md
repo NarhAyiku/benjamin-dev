@@ -1,4 +1,4 @@
-# MDCS
+# MDCS Manuscript Digitization
 > Turns photos of old Ghanaian books into text you can edit.
 
 ## Overview
