@@ -3,18 +3,8 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
-import {
-  fetchGitHubRepos,
-  fetchGitHubRepo,
-  fetchGitHubReadme,
-  GITHUB_USERNAME,
-} from "./github";
-import {
-  syncGitHubProjects,
-  getGitHubProjects,
-  upsertProjectReadme,
-  getProjectReadme,
-} from "./db";
+import { fetchGitHubRepos, fetchGitHubReadme, GITHUB_USERNAME } from "./github";
+import { syncGitHubProjects, getGitHubProjects } from "./db";
 import { loadLocalReadme } from "./readmeFallback";
 import { resolveReadmeLinks } from "./readmeLinks";
 import { findFeaturedProject } from "./featuredProjects";
@@ -27,12 +17,12 @@ const readmeInput = z.object({
     .min(1)
     .max(255)
     // Only allow characters that could legitimately appear in a GitHub repo slug
-    .regex(/^[A-Za-z0-9._-]+$/, "Invalid project name"),
+    .regex(/^(?!\.{1,2}$)[A-Za-z0-9._-]+$/, "Invalid project name"),
 });
 
 type ReadmeResponse = {
   content: string | null;
-  source: "github" | "cached" | "local" | null;
+  source: "github" | "local" | null;
 };
 
 export const appRouter = router({
@@ -65,22 +55,6 @@ export const appRouter = router({
         return buildProjectList(cached.length > 0 ? cached : savedProjects);
       }
     }),
-    repo: publicProcedure
-      .input((val: unknown) => {
-        if (typeof val === "string") return val;
-        throw new Error("Expected string");
-      })
-      .query(async ({ input }) => {
-        try {
-          return await fetchGitHubRepo(input);
-        } catch (error) {
-          console.error(
-            `[GitHub Router] Failed to fetch repo ${input}:`,
-            error
-          );
-          throw error;
-        }
-      }),
 
     readme: publicProcedure
       .input(readmeInput)
@@ -92,18 +66,10 @@ export const appRouter = router({
         const featured = findFeaturedProject(name);
         const owner = featured?.owner ?? GITHUB_USERNAME;
 
-        // 1. Try live GitHub fetch and persist on success.
+        // 1. The README anyone can see on GitHub.
         try {
           const fresh = await fetchGitHubReadme(name, owner);
           if (fresh) {
-            try {
-              await upsertProjectReadme(name, fresh, "github");
-            } catch (cacheErr) {
-              console.warn(
-                `[GitHub Router] Failed to cache README for ${name}:`,
-                cacheErr
-              );
-            }
             return {
               content: resolveReadmeLinks(fresh, owner, name),
               source: "github",
@@ -111,30 +77,14 @@ export const appRouter = router({
           }
         } catch (err) {
           console.warn(
-            `[GitHub Router] Live README fetch failed for ${name}, falling back:`,
+            `[GitHub Router] README fetch failed for ${name}, falling back:`,
             err
           );
         }
 
-        // 2. Try DB cache.
-        const cached = await getProjectReadme(name);
-        if (cached.content) {
-          return {
-            content: resolveReadmeLinks(cached.content, owner, name),
-            source: cached.source === "local" ? "local" : "cached",
-          };
-        }
-
-        // 3. Try local curated markdown last.
+        // 2. The write-up in content/projects.
         const local = await loadLocalReadme(name);
         if (local) {
-          // Fire-and-forget persist so subsequent requests hit the cache.
-          upsertProjectReadme(name, local, "local").catch(cacheErr => {
-            console.warn(
-              `[GitHub Router] Failed to cache local README for ${name}:`,
-              cacheErr
-            );
-          });
           return { content: local, source: "local" };
         }
 

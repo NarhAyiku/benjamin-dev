@@ -66,6 +66,12 @@ describe("buildProjectList", () => {
     expect(inkwave?.liveUrl).toBe("https://inkwave.ikieguy.online");
   });
 
+  it("lists a featured project once when its repo is public too", () => {
+    const list = buildProjectList([repo({ name: "genglobal-web" })]);
+
+    expect(list.filter(p => p.name === "genglobal-web")).toHaveLength(1);
+  });
+
   it("hides coursework and the profile repo, ignoring case", () => {
     const hidden = [
       "alx-zero_day",

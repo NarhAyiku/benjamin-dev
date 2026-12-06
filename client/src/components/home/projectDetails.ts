@@ -41,6 +41,14 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
     },
   ],
   [
+    "genglobal-web",
+    {
+      title: "GENGLOBAL",
+      line: "Website for a procurement and construction company",
+      shot: "/shots/genglobal.webp",
+    },
+  ],
+  [
     "drillcorpresources",
     {
       title: "DrillCorp Resources",
