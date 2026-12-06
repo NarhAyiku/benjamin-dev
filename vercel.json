@@ -6,7 +6,8 @@
   "installCommand": "pnpm install --frozen-lockfile=false",
   "rewrites": [
     { "source": "/api/trpc/(.*)", "destination": "/api/index" },
-    { "source": "/api/oauth/callback", "destination": "/api/index" }
+    { "source": "/api/oauth/callback", "destination": "/api/index" },
+    { "source": "/(work|about|contact)", "destination": "/index.html" }
   ],
   "functions": {
     "api/index.ts": {

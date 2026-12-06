@@ -10,7 +10,7 @@ pass
 - [x] No Manus editor runtime
 - [x] Pinch-zoom allowed
 - [x] HTML under 20 KB (2 KB)
-- [x] First-load script under 300 KB gzipped (143 KB)
+- [x] First-load script under 300 KB gzipped (130 KB)
 - [x] GitHub sync returned projects (5 synced)
 - [x] inkwave: https://inkwave.ikieguy.online (200)
 - [x] Loadpro: https://loadpro.ikieguy.online (200)

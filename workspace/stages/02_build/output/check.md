@@ -1,16 +1,14 @@
 pass
 
-# Launch fixes and the folder workflow
+# Redesign the home page around the real work
 
 done-or-ask: `done` (reserved: no, scripts: yes, evidence: yes)
 
-1. **Workspace:** `links.py` found 0 broken links. A fresh agent found its way from `AGENTS.md`; the gaps it reported are fixed.
-2. **Private repo links:** every project link in [site-report.md](site-report.md) returns 200.
-3. **Metadata:** title, description, share image and icon pass in the site report.
-4. **Page weight:** HTML went from 359 KB to 2 KB, and first-load script from 411 KB to 143 KB gzipped.
-5. **Project feed:** 48 tests pass, with 100% coverage on `projectList.ts` and `readmeLinks.ts`.
-6. **Stats:** About shows 5 live sites, 7 projects and 3 languages, matching the Projects page.
-7. **Packages:** `pnpm audit --prod` went from 92 advisories (1 critical, 23 high) to 3 (1 moderate, 2 low).
-8. **Phones and READMEs:** no sideways scrolling or console errors at 320, 768, 1024 and 1440 px. All 7 READMEs open, and their images load.
+1. **One scrolling page:** no sideways scrolling or console errors at 320, 390, 768, 1024, 1440 and 1920 px.
+2. **Addresses:** `/work`, `/about` and `/contact` open at their sections, and unknown addresses show a "No such page" message.
+3. **Email:** the `email` command copied the address in a browser test.
+4. **Screenshots:** no requests to microlink.io.
+5. **Portrait:** same size and position in Chromium, Firefox and WebKit. The animation is off when the visitor prefers reduced motion.
+6. **Fallback:** `server/projectFallback.test.ts`. The page also showed all 7 projects while GitHub was refusing requests.
 
-Known limit: the database cache doesn't store homepages, so if GitHub is down, the live links that come from GitHub disappear until it is back.
+68 tests pass. Sizes and links are in [site-report.md](site-report.md).
