@@ -1,26 +1,25 @@
-# GENGLOBAL Ghana Limited
-> One-stop partner for procurement, construction and general services.
+![GENGLOBAL home page: Your one-stop partner for procurement, construction and general services](/shots/genglobal.webp)
 
-**Live**: [genglobalghana.com](https://genglobalghana.com)
+# One partner, from supply to site
 
-## Overview
+GENGLOBAL Ghana Limited gives organisations one point of contact for procurement, construction, logistics and facilities. I built its website.
 
-GENGLOBAL gives organisations in Ghana one point of contact for procurement, construction, logistics, facilities and project management. I built its website. It explains each service, shows the industries the company supports, and lets visitors ask for a quote.
+[**genglobalghana.com**](https://genglobalghana.com)
 
-## Key Features
+## Services at a glance
 
-- **Six services and six industries**, linked so visitors can see which services fit their sector
-- **Quote request form** that checks answers in the browser and again on the server
-- **Spam protection** with a hidden trap field and rate limits
-- **Cookie choice:** optional analytics stay off unless the visitor accepts them
+![Procurement and construction, the two lead services](/projects/genglobal/services.webp)
 
-## Tech Stack
+Two lead services and four supporting ones, each with its own page.
 
-- Next.js, React and TypeScript
-- Tailwind CSS
-- Zod for form checks
-- Vercel
+## Made for each industry
 
-## Status
+![Six sectors, with the services each one uses most](/projects/genglobal/industries.webp)
 
-Live. The code is private.
+A mine and a hotel need different things. Visitors pick their sector and see which services fit.
+
+## Ask for a quote from your phone
+
+![The home page, services and quote form on a phone](/projects/genglobal/phones.webp)
+
+**Built with** Next.js, React and Tailwind CSS.

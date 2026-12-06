@@ -42,8 +42,8 @@ export default function ProjectReadmeDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-card border border-border/60 text-foreground sm:max-w-3xl max-h-[85vh] overflow-hidden flex flex-col p-0">
-        <DialogHeader className="shrink-0 p-6 pb-4 border-b border-border/60">
-          <div className="flex items-start justify-between gap-4 pr-8">
+        <DialogHeader className="shrink-0 p-6 pb-4 border-b border-border/60 text-left">
+          <div className="flex flex-col gap-2 pr-8 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
             <div className="flex-1 min-w-0">
               <DialogTitle className="text-xl font-semibold tracking-tight break-words text-primary">
                 {title ?? projectName ?? "README.md"}
@@ -59,7 +59,7 @@ export default function ProjectReadmeDialog({
                   onClick={e => e.stopPropagation()}
                 >
                   <Globe size={14} />
-                  <span>live site</span>
+                  <span>Open the site</span>
                   <ExternalLink size={12} />
                 </a>
               )}
@@ -72,7 +72,7 @@ export default function ProjectReadmeDialog({
                   onClick={e => e.stopPropagation()}
                 >
                   <Github size={14} />
-                  <span>github</span>
+                  <span>Code</span>
                   <ExternalLink size={12} />
                 </a>
               )}
@@ -84,17 +84,17 @@ export default function ProjectReadmeDialog({
           {isLoading && (
             <div className="flex items-center gap-2 text-muted-foreground">
               <Loader2 size={16} className="animate-spin" />
-              <span>Loading README…</span>
+              <span>Loading…</span>
             </div>
           )}
 
           {!isLoading && isError && (
             <div className="space-y-2 text-muted-foreground">
-              <p className="text-destructive">Could not load README.</p>
+              <p className="text-destructive">This page didn&apos;t load.</p>
               <p className="text-sm">
                 {projectUrl ? (
                   <>
-                    Try viewing the repo on{" "}
+                    See the project on{" "}
                     <a
                       href={projectUrl}
                       target="_blank"
@@ -114,9 +114,9 @@ export default function ProjectReadmeDialog({
 
           {!isLoading && !isError && data && !data.content && (
             <div className="space-y-2 text-muted-foreground">
-              <p>No README available.</p>
+              <p>Nothing to show yet.</p>
               <p className="text-sm">
-                This project doesn&apos;t have a README yet.
+                Details for this project are on the way.
                 {projectUrl && (
                   <>
                     {" "}
@@ -143,7 +143,7 @@ export default function ProjectReadmeDialog({
                 "prose-headings:text-foreground prose-headings:font-semibold prose-headings:tracking-tight",
                 "prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg",
                 "prose-p:text-muted-foreground prose-p:leading-relaxed",
-                "prose-a:text-primary hover:prose-a:text-primary/80 prose-a:no-underline hover:prose-a:underline",
+                "prose-a:text-primary hover:prose-a:text-primary/80 prose-a:underline prose-a:underline-offset-4 prose-img:my-0",
                 "prose-strong:text-foreground",
                 "prose-code:text-primary prose-code:bg-muted/60 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none",
                 "prose-pre:bg-muted/40 prose-pre:border prose-pre:border-border/60 prose-pre:text-foreground",
