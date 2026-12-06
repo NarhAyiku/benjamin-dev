@@ -43,8 +43,8 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
   [
     "genglobal-web",
     {
-      title: "GENGLOBAL",
-      line: "Website for a procurement and construction company",
+      title: "GENGLOBAL Ghana Limited",
+      line: "One-stop partner for procurement, construction and general services",
       shot: "/shots/genglobal.webp",
     },
   ],
@@ -67,7 +67,7 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
   [
     "MDCS---Manuscript-Digitization-and-Comparison-System",
     {
-      title: "MDCS",
+      title: "MDCS Manuscript Digitization",
       line: "Turns photos of old Ghanaian books into text you can edit",
       shot: "/shots/mdcs.webp",
     },

@@ -1,11 +1,11 @@
-# GENGLOBAL
-> Website for a procurement and construction company in Ghana.
+# GENGLOBAL Ghana Limited
+> One-stop partner for procurement, construction and general services.
 
 **Live**: [genglobalghana.com](https://genglobalghana.com)
 
 ## Overview
 
-GENGLOBAL Ghana Limited supplies materials, runs construction work and looks after facilities. The site explains each service, shows the industries the company supports, and lets visitors ask for a quote.
+GENGLOBAL gives organisations in Ghana one point of contact for procurement, construction, logistics, facilities and project management. I built its website. It explains each service, shows the industries the company supports, and lets visitors ask for a quote.
 
 ## Key Features
 

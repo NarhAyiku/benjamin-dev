@@ -48,7 +48,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     name: "genglobal-web",
     owner: "NarhAyiku",
     description:
-      "Website for a procurement and construction company in Ghana, with a quote request form.",
+      "Website for GENGLOBAL Ghana Limited, a one-stop partner for procurement, construction and general services.",
     liveUrl: "https://genglobalghana.com",
     language: "TypeScript",
     topics: ["nextjs", "react", "tailwind"],
