@@ -72,16 +72,11 @@ export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
 }
 
 /**
- * Fetch the raw README markdown for a repository.
+ * Fetch a README from GitHub's public address.
  *
- * Returns null if the repo has no README (GitHub responds 404).
- * Re-throws on other errors so callers can fall back to the DB cache
- * or a local curated file.
+ * Send no token: the site only shows READMEs anyone can see.
  *
- * @param repoName  Repository slug
- * @param owner     GitHub user or org that owns the repo (defaults to the
- *                  portfolio's primary account so existing callers keep
- *                  working).
+ * Returns null if the repo is private, missing or has no README.md.
  */
 export async function fetchGitHubReadme(
   repoName: string,
@@ -89,10 +84,8 @@ export async function fetchGitHubReadme(
 ): Promise<string | null> {
   try {
     const response = await axios.get(
-      `${GITHUB_API_BASE}/repos/${owner}/${repoName}/readme`,
+      `https://raw.githubusercontent.com/${owner}/${repoName}/HEAD/README.md`,
       {
-        // raw media type returns the markdown body directly
-        headers: githubHeaders("application/vnd.github.v3.raw"),
         timeout: 10000,
         // We want to handle 404 ourselves rather than throw
         validateStatus: status => status === 200 || status === 404,
@@ -110,39 +103,6 @@ export async function fetchGitHubReadme(
   } catch (error) {
     console.error(
       `[GitHub API] Failed to fetch README for ${owner}/${repoName}:`,
-      error
-    );
-    throw error;
-  }
-}
-
-/**
- * Fetch a specific repository with detailed information
- */
-export async function fetchGitHubRepo(repoName: string): Promise<GitHubRepo> {
-  try {
-    const response = await axios.get(
-      `${GITHUB_API_BASE}/repos/${GITHUB_USERNAME}/${repoName}`,
-      {
-        headers: githubHeaders("application/vnd.github.v3+json"),
-        timeout: 10000,
-      }
-    );
-
-    const repo = response.data;
-    return {
-      id: repo.id,
-      name: repo.name,
-      description: repo.description,
-      url: repo.html_url,
-      language: repo.language,
-      stars: repo.stargazers_count,
-      updatedAt: repo.updated_at,
-      topics: repo.topics || [],
-    };
-  } catch (error) {
-    console.error(
-      `[GitHub API] Failed to fetch repository ${repoName}:`,
       error
     );
     throw error;
