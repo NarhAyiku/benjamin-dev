@@ -209,37 +209,6 @@ export async function upsertProjectReadme(
 }
 
 /**
- * Get the cached README for a project from the DB.
- */
-export async function getProjectReadme(
-  name: string,
-): Promise<{ content: string | null; source: ReadmeSource | null }> {
-  const db = await getDb();
-  if (!db) {
-    return { content: null, source: null };
-  }
-
-  try {
-    const result = await db
-      .select({ readme: githubProjects.readme, readmeSource: githubProjects.readmeSource })
-      .from(githubProjects)
-      .where(eq(githubProjects.name, name))
-      .limit(1);
-
-    if (result.length === 0) {
-      return { content: null, source: null };
-    }
-
-    const row = result[0];
-    const source = row.readmeSource === "github" || row.readmeSource === "local" ? row.readmeSource : null;
-    return { content: row.readme ?? null, source };
-  } catch (error) {
-    console.error(`[Database] Failed to get README for ${name}:`, error);
-    return { content: null, source: null };
-  }
-}
-
-/**
  * Get a single GitHub project by name
  */
 export async function getGitHubProject(name: string): Promise<GitHubProject | undefined> {
