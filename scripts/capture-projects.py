@@ -81,6 +81,10 @@ STEPS = {
         ("#ece1cb", "#cdbb98", "#4c7a1f", "#55331a"),
         ["Pick a dish", "Choose add-ons", "Pay cash or card", "See your orders"],
     ),
+    "taskman": (
+        ("#f3f5f2", "#d5ded8", "#1d6b58", "#14201a"),
+        ["Add a client", "Move the deal along", "Hand it to delivery", "Plan the sprint"],
+    ),
     "medusa-store": (
         ("#fafafa", "#d4d4d4", "#6b6b6b", "#0d0d0d"),
         ["Shopper places an order", "Paystack takes payment", "The shop is told", "Hourly check for missed orders"],
