@@ -1,18 +1,17 @@
 status: open
 
-# The animations work on phones
+# Add Taskman, and give the README its own look
 
 **Merging this updates the live site.**
 
 ## What visitors will see
-- On phones, Benjamin's dots scatter under a finger, even while scrolling, and the robots turn to follow it.
-- With no finger on the screen, the effect plays by itself every few seconds.
-- The carousel keeps moving after a tap. Before, one tap could stop it.
-- The menu bar is less see-through.
+- **Taskman:** "Clients, sales boards and campaigns for one team", with its sign-in page as the picture. "Read more" explains what it does, with its logo, a how-it-works picture and the sales journey.
+- No live link, because Taskman is the team's own tool.
+
+## On GitHub
+- This repo's README now opens with a short personal introduction and your portrait, instead of the same layout as every project.
 
 ## Test plan
 - [x] Types, tests and the production build pass
-- [x] Emulated Android and iPhone: plays by itself, no errors
-- [x] Emulated Android: follows a finger while scrolling
-- [x] Mouse effects unchanged on desktop
-- [ ] Try it on a real phone
+- [x] `pnpm check:site` passes
+- [x] All 11 "Read more" windows opened at phone and desktop sizes, with every picture loading

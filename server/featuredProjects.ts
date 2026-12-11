@@ -62,6 +62,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     topics: ["ocr", "manuscript", "streamlit", "twi"],
   },
   {
+    name: "taskman",
+    owner: "Ikieguy-Softwaree",
+    description:
+      "Taskman: clients, sales boards, sprints and campaigns for the Ikieguy Software team.",
+    language: "Python",
+    topics: ["crm", "kanban", "fastapi"],
+  },
+  {
     name: "eventsync",
     owner: "Ikieguy-Softwaree",
     description:

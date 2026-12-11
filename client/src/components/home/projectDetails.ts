@@ -57,6 +57,14 @@ const DETAILS: ReadonlyMap<string, ProjectDetails> = new Map([
     },
   ],
   [
+    "taskman",
+    {
+      title: "Taskman",
+      line: "Clients, sales boards and campaigns for one team",
+      shot: "/shots/taskman.webp",
+    },
+  ],
+  [
     "drillcorpresources",
     {
       title: "DrillCorp Resources",
